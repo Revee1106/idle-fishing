@@ -1,0 +1,25 @@
+{
+  "schema": "b5-b-r1-web-r1-fail-summary-v1",
+  "originalArtifact": {
+    "logicalPath": "<R1_RUNS_ROOT>/platform-acceptance/web-r1/b5b-r1-web-acceptance-report.json",
+    "bytes": 10973,
+    "sha256": "06cf025f1bda9818da882d20b8832edbcb79ea8fe6dd0d6c8e14f2120c359475"
+  },
+  "redactionDiff": [
+    "Replaced absolute local paths with logical placeholders",
+    "Omitted bulky rawMeasurements and stack frames; preserved exact error message and status"
+  ],
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "startedAtUtc": "2027-01-01T10:35:43.482Z",
+  "failedAtUtc": "2027-01-01T10:35:49.289Z",
+  "overall": "FAIL",
+  "error": "[320x568] home negative click (adjacent_HeaderLvCircle) unexpectedly left home -> stats\n\n'stats' !== 'home'\n",
+  "runtimeErrors": {
+    "consoleWarningCount": 0,
+    "consoleErrors": [],
+    "runtimeExceptions": [],
+    "logErrors": [],
+    "httpErrorResponses": [],
+    "uncanceledNetworkFailures": []
+  }
+}

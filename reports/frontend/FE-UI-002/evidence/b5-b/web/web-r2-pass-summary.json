@@ -1,0 +1,1133 @@
+{
+  "schema": "b5-b-r1-web-r2-pass-summary-v1",
+  "originalArtifact": {
+    "logicalPath": "<R1_RUNS_ROOT>/platform-acceptance/web-r2/b5b-r1-web-acceptance-report.json",
+    "bytes": 517571,
+    "sha256": "d9bc6dd8804eaae108cce409599e1cda7ad4d32a7382fb35ea7388a43ba5c8b1"
+  },
+  "redactionDiff": [
+    "Replaced absolute local paths with logical placeholders",
+    "Summarized 517 KB report into matrix outcomes, performance metrics, and verified screenshot manifest; omitted raw node dumps"
+  ],
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "provenanceHeadSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "startedAtUtc": "2027-01-01T10:36:34.828Z",
+  "finishedAtUtc": "2027-01-01T10:37:54.911Z",
+  "overall": "PASS",
+  "viewports": [
+    {
+      "label": "320x568",
+      "width": 320,
+      "height": 568,
+      "dpr": 2
+    },
+    {
+      "label": "360x640",
+      "width": 360,
+      "height": 640,
+      "dpr": 2
+    },
+    {
+      "label": "430x900",
+      "width": 430,
+      "height": 900,
+      "dpr": 2
+    },
+    {
+      "label": "390x840_951x2048ratio",
+      "width": 390,
+      "height": 840,
+      "dpr": 2
+    }
+  ],
+  "b5b01Routing": {
+    "navDrifts": {
+      "320x568": 0,
+      "360x640": 0,
+      "430x900": 0,
+      "390x840_951x2048ratio": 0
+    },
+    "gearEntryOriginOk": true,
+    "overall": "PASS"
+  },
+  "b5b02MapAndArt": {
+    "artStatus": "READY",
+    "publicMarkerCount": 2,
+    "overall": "PASS"
+  },
+  "b5b03Drawer": {
+    "shoreRulerText": "需线 5.0m",
+    "deepRulerText": "需线 8.5m",
+    "deepAdmitTitle": "× 装备暂未达标，可前往换装",
+    "deepAdmitDetail": "× 抛距不足（需 6m）  × 水深不足（需 6m）  × 线长不足（需 8.5m，可用 5.0m）",
+    "deepPrimaryLabel": "去换装 >",
+    "overall": "PASS"
+  },
+  "b5b04Unlock": {
+    "eligibleWaitElapsedMs": 2623,
+    "cost": "50",
+    "cancelZeroCmd": true,
+    "confirmGoldDelta": "-50",
+    "noAutoSwitchVerified": true,
+    "manualSwitchToRiverVerified": true,
+    "overall": "PASS"
+  },
+  "b5b05Gap01Draft": {
+    "carriedPositionId": "position.pond.deep",
+    "applyDisabledWhenInadmissible": true,
+    "applyLabel": "去调整装备",
+    "zeroDispatchOnClick": true,
+    "overall": "PASS"
+  },
+  "b5b06SafetyAndContinuity": {
+    "reloadGold": "300",
+    "reloadRegionId": "region.river",
+    "reloadRiverUnlocked": true,
+    "deleteCancelSafe": true,
+    "overall": "PASS"
+  },
+  "b5b07Layout": {
+    "320x568": {
+      "navDriftRenderedPx": 0,
+      "panelHostHomeY": -4,
+      "panelHostWorldMapY": 0,
+      "backLocalSize": [
+        216,
+        88
+      ],
+      "spot0LocalSize": [
+        318,
+        88
+      ],
+      "drawerBodyScaleY": 1,
+      "drawerAboveNavOk": true,
+      "drawerBottomCss": 518.3,
+      "scrimBottomCss": 518.3,
+      "navTopCss": 518.3,
+      "gapCss": 0,
+      "scrollGeometry": {
+        "ok": true,
+        "errors": [],
+        "scrollable": true,
+        "cluesClippedBottom": false,
+        "bodyViewportHeight": 462,
+        "bodyContentHeight": 472,
+        "viewportOwnBottomCss": 468.6,
+        "viewportUnionBottomCss": 473.04,
+        "cluesCardBottomCss": 465.94,
+        "cluesBodyBottomCss": 462.39,
+        "cluesOverflowCss": -2.66,
+        "cluesOverflowAgainstUnionDiagnosticCss": -7.1
+      },
+      "markersNonOverlapping": true
+    },
+    "360x640": {
+      "navDriftRenderedPx": 0,
+      "panelHostHomeY": -4,
+      "panelHostWorldMapY": 0,
+      "backLocalSize": [
+        216,
+        88
+      ],
+      "spot0LocalSize": [
+        318,
+        88
+      ],
+      "drawerBodyScaleY": 1,
+      "drawerAboveNavOk": true,
+      "drawerBottomCss": 584,
+      "scrimBottomCss": 584,
+      "navTopCss": 584,
+      "gapCss": 0,
+      "scrollGeometry": {
+        "ok": true,
+        "errors": [],
+        "scrollable": true,
+        "cluesClippedBottom": false,
+        "bodyViewportHeight": 462,
+        "bodyContentHeight": 472,
+        "viewportOwnBottomCss": 528,
+        "viewportUnionBottomCss": 533,
+        "cluesCardBottomCss": 525,
+        "cluesBodyBottomCss": 521,
+        "cluesOverflowCss": -3,
+        "cluesOverflowAgainstUnionDiagnosticCss": -8
+      },
+      "markersNonOverlapping": true
+    },
+    "430x900": {
+      "navDriftRenderedPx": 0,
+      "panelHostHomeY": -4,
+      "panelHostWorldMapY": 0,
+      "backLocalSize": [
+        216,
+        88
+      ],
+      "spot0LocalSize": [
+        318,
+        88
+      ],
+      "drawerBodyScaleY": 1,
+      "drawerAboveNavOk": true,
+      "drawerBottomCss": 833.11,
+      "scrimBottomCss": 833.11,
+      "navTopCss": 833.11,
+      "gapCss": 0,
+      "scrollGeometry": {
+        "ok": true,
+        "errors": [],
+        "scrollable": true,
+        "cluesClippedBottom": true,
+        "bodyViewportHeight": 416,
+        "bodyContentHeight": 472,
+        "viewportOwnBottomCss": 766.22,
+        "viewportUnionBottomCss": 799.67,
+        "cluesCardBottomCss": 790.11,
+        "cluesBodyBottomCss": 785.33,
+        "cluesOverflowCss": 23.89,
+        "cluesOverflowAgainstUnionDiagnosticCss": -9.56
+      },
+      "markersNonOverlapping": true
+    },
+    "390x840_951x2048ratio": {
+      "navDriftRenderedPx": 0,
+      "panelHostHomeY": -4,
+      "panelHostWorldMapY": 0,
+      "backLocalSize": [
+        216,
+        88
+      ],
+      "spot0LocalSize": [
+        318,
+        88
+      ],
+      "drawerBodyScaleY": 1,
+      "drawerAboveNavOk": true,
+      "drawerBottomCss": 779.33,
+      "scrimBottomCss": 779.33,
+      "navTopCss": 779.33,
+      "gapCss": 0,
+      "scrollGeometry": {
+        "ok": true,
+        "errors": [],
+        "scrollable": true,
+        "cluesClippedBottom": true,
+        "bodyViewportHeight": 434,
+        "bodyContentHeight": 472,
+        "viewportOwnBottomCss": 718.66,
+        "viewportUnionBottomCss": 739.25,
+        "cluesCardBottomCss": 730.58,
+        "cluesBodyBottomCss": 726.25,
+        "cluesOverflowCss": 11.92,
+        "cluesOverflowAgainstUnionDiagnosticCss": -8.67
+      },
+      "markersNonOverlapping": true
+    },
+    "overall": "PASS"
+  },
+  "b5b08PerfAndErrors": {
+    "firstScreenReadyMs": 3602,
+    "rapid20SwitchMs": 709,
+    "unloadMs": 19,
+    "memory": {
+      "usedJSHeapSize": 58262166,
+      "totalJSHeapSize": 97331434
+    },
+    "networkResponseCount": 1134,
+    "faviconResponses": [
+      {
+        "status": 200,
+        "mimeType": "image/png"
+      },
+      {
+        "status": 200,
+        "mimeType": "image/png"
+      }
+    ],
+    "consoleWarningCount": 0,
+    "consoleErrors": [],
+    "runtimeExceptions": [],
+    "logErrors": [],
+    "httpErrorResponses": [],
+    "uncanceledNetworkFailures": [],
+    "overall": "PASS"
+  },
+  "gap03ScrollAndHits": {
+    "narrowScroll320": {
+      "ok": true,
+      "errors": [],
+      "scrollable": true,
+      "cluesClippedBottom": false,
+      "bodyViewportHeight": 462,
+      "bodyContentHeight": 472,
+      "viewportOwnBottomCss": 468.6,
+      "viewportUnionBottomCss": 473.04,
+      "cluesCardBottomCss": 465.94,
+      "cluesBodyBottomCss": 462.39,
+      "cluesOverflowCss": -2.66,
+      "cluesOverflowAgainstUnionDiagnosticCss": -7.1,
+      "scrolled": true,
+      "deltaY": 10
+    },
+    "drawerAllowsNavClickOk": true,
+    "tallScroll390": {
+      "ok": true,
+      "errors": [],
+      "scrollable": true,
+      "cluesClippedBottom": true,
+      "bodyViewportHeight": 434,
+      "bodyContentHeight": 472,
+      "viewportOwnBottomCss": 718.66,
+      "viewportUnionBottomCss": 739.25,
+      "cluesCardBottomCss": 730.58,
+      "cluesBodyBottomCss": 726.25,
+      "cluesOverflowCss": 11.92,
+      "cluesOverflowAgainstUnionDiagnosticCss": -8.67,
+      "beforeY": 217,
+      "afterDragY": 255,
+      "deltaY": 38,
+      "afterCluesCardBottomCss": 710,
+      "afterCluesBodyBottomCss": 705.66,
+      "viewportUnionBottomDiagnosticCss": 718.66,
+      "fixedControlsUnmoved": true,
+      "zeroMisTapOnScroll": true,
+      "overall": "PASS"
+    },
+    "spotGapSequence": {
+      "gapWidthCss": 7.58,
+      "gapClickShoreInvariantOk": true,
+      "deepPositiveControlOk": true,
+      "restoreShoreOk": true,
+      "zeroCmdZeroSpend": true
+    },
+    "confirmBlocksNavVerified": true,
+    "overall": "PASS"
+  },
+  "gap04DualEntries": {
+    "320x568": {
+      "homeSignpostLocalSize": [
+        336,
+        90
+      ],
+      "homeSignpostVisualSize": [
+        336,
+        74
+      ],
+      "homeSignpostCssSize": [
+        149.1,
+        39.94
+      ],
+      "homePositiveCount": 5,
+      "homeNegativeCount": 3,
+      "homePosChecks": [
+        {
+          "name": "left_edge",
+          "x": 14.79,
+          "y": 70.12,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 157.89,
+          "y": 70.12,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "top_edge",
+          "x": 86.34,
+          "y": 53.15,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 86.34,
+          "y": 86.54,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 86.34,
+          "y": 70.12,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        }
+      ],
+      "homeNegChecks": [
+        {
+          "name": "below_signpost_outside",
+          "x": 86.34,
+          "y": 94.09,
+          "expectedRoute": "home",
+          "actualRoute": "home",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderLvCircle",
+          "x": 31.32,
+          "y": 28.41,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderPlayerPill",
+          "x": 114.95,
+          "y": 28.41,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        }
+      ],
+      "gearCycleRegionLocalSize": [
+        146,
+        92
+      ],
+      "gearCycleRegionVisualSize": [
+        140,
+        44
+      ],
+      "gearCycleRegionCssSize": [
+        64.78,
+        40.82
+      ],
+      "gearCutawayGapLogicalPx": 7.98,
+      "gearPositiveCount": 5,
+      "gearNegativeCount": 5,
+      "gearPosChecks": [
+        {
+          "name": "left_edge",
+          "x": 151.91,
+          "y": 98.51,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 210.69,
+          "y": 98.51,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "upper_expanded_hit_band",
+          "x": 181.3,
+          "y": 80.98,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 181.3,
+          "y": 111.16,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 181.3,
+          "y": 98.51,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        }
+      ],
+      "gearNegChecks": [
+        {
+          "name": "adjacent_BtnUnlockRegion",
+          "x": 251.41,
+          "y": 93.63,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "outside_left_of_BtnCycleRegion",
+          "x": 143.91,
+          "y": 98.51,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_gap_to_unlock",
+          "x": 216.8,
+          "y": 98.51,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "bottom_gap_to_cutaway",
+          "x": 181.3,
+          "y": 120.69,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_BtnCyclePos",
+          "x": 277.15,
+          "y": 115.81,
+          "stayedGear": true,
+          "cycledDraftPosition": "position.pond.shore -> position.pond.deep",
+          "seqUnchanged": true
+        }
+      ],
+      "overall": "PASS"
+    },
+    "360x640": {
+      "homeSignpostLocalSize": [
+        336,
+        90
+      ],
+      "homeSignpostVisualSize": [
+        336,
+        74
+      ],
+      "homeSignpostCssSize": [
+        168,
+        45
+      ],
+      "homePositiveCount": 5,
+      "homeNegativeCount": 3,
+      "homePosChecks": [
+        {
+          "name": "left_edge",
+          "x": 16,
+          "y": 79,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 178,
+          "y": 79,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "top_edge",
+          "x": 97,
+          "y": 59.5,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 97,
+          "y": 97.5,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 97,
+          "y": 79,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        }
+      ],
+      "homeNegChecks": [
+        {
+          "name": "below_signpost_outside",
+          "x": 97,
+          "y": 105.5,
+          "expectedRoute": "home",
+          "actualRoute": "home",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderLvCircle",
+          "x": 35,
+          "y": 32,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderPlayerPill",
+          "x": 130,
+          "y": 32,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        }
+      ],
+      "gearCycleRegionLocalSize": [
+        146,
+        92
+      ],
+      "gearCycleRegionVisualSize": [
+        140,
+        44
+      ],
+      "gearCycleRegionCssSize": [
+        73,
+        46
+      ],
+      "gearCutawayGapLogicalPx": 8,
+      "gearPositiveCount": 5,
+      "gearNegativeCount": 5,
+      "gearPosChecks": [
+        {
+          "name": "left_edge",
+          "x": 170.5,
+          "y": 111,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 237.5,
+          "y": 111,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "upper_expanded_hit_band",
+          "x": 204,
+          "y": 91.25,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 204,
+          "y": 125.25,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 204,
+          "y": 111,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        }
+      ],
+      "gearNegChecks": [
+        {
+          "name": "adjacent_BtnUnlockRegion",
+          "x": 283,
+          "y": 105.5,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "outside_left_of_BtnCycleRegion",
+          "x": 162.5,
+          "y": 111,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_gap_to_unlock",
+          "x": 244,
+          "y": 111,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "bottom_gap_to_cutaway",
+          "x": 204,
+          "y": 136,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_BtnCyclePos",
+          "x": 312,
+          "y": 130.5,
+          "stayedGear": true,
+          "cycledDraftPosition": "position.pond.shore -> position.pond.deep",
+          "seqUnchanged": true
+        }
+      ],
+      "overall": "PASS"
+    },
+    "430x900": {
+      "homeSignpostLocalSize": [
+        336,
+        90
+      ],
+      "homeSignpostVisualSize": [
+        336,
+        74
+      ],
+      "homeSignpostCssSize": [
+        200.66,
+        53.75
+      ],
+      "homePositiveCount": 5,
+      "homeNegativeCount": 3,
+      "homePosChecks": [
+        {
+          "name": "left_edge",
+          "x": 18.53,
+          "y": 162.13,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 213.19,
+          "y": 162.13,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "top_edge",
+          "x": 115.86,
+          "y": 138.26,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 115.86,
+          "y": 184.24,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 115.86,
+          "y": 162.13,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        }
+      ],
+      "homeNegChecks": [
+        {
+          "name": "below_signpost_outside",
+          "x": 115.86,
+          "y": 193.01,
+          "expectedRoute": "home",
+          "actualRoute": "home",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderLvCircle",
+          "x": 41.8,
+          "y": 106,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderPlayerPill",
+          "x": 156.44,
+          "y": 106,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        }
+      ],
+      "gearCycleRegionLocalSize": [
+        146,
+        92
+      ],
+      "gearCycleRegionVisualSize": [
+        140,
+        44
+      ],
+      "gearCycleRegionCssSize": [
+        87.19,
+        54.94
+      ],
+      "gearCutawayGapLogicalPx": 8,
+      "gearPositiveCount": 5,
+      "gearNegativeCount": 5,
+      "gearPosChecks": [
+        {
+          "name": "left_edge",
+          "x": 203.07,
+          "y": 132.58,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 284.26,
+          "y": 132.58,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "upper_expanded_hit_band",
+          "x": 243.66,
+          "y": 108.99,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 243.66,
+          "y": 149.6,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 243.66,
+          "y": 132.58,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        }
+      ],
+      "gearNegChecks": [
+        {
+          "name": "adjacent_BtnUnlockRegion",
+          "x": 338.03,
+          "y": 126.01,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "outside_left_of_BtnCycleRegion",
+          "x": 195.07,
+          "y": 132.58,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_gap_to_unlock",
+          "x": 291.44,
+          "y": 132.58,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "bottom_gap_to_cutaway",
+          "x": 243.66,
+          "y": 162.44,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_BtnCyclePos",
+          "x": 372.66,
+          "y": 155.88,
+          "stayedGear": true,
+          "cycledDraftPosition": "position.pond.shore -> position.pond.deep",
+          "seqUnchanged": true
+        }
+      ],
+      "overall": "PASS"
+    },
+    "390x840_951x2048ratio": {
+      "homeSignpostLocalSize": [
+        336,
+        90
+      ],
+      "homeSignpostVisualSize": [
+        336,
+        74
+      ],
+      "homeSignpostCssSize": [
+        182,
+        48.75
+      ],
+      "homePositiveCount": 5,
+      "homeNegativeCount": 3,
+      "homePosChecks": [
+        {
+          "name": "left_edge",
+          "x": 17.08,
+          "y": 158.91,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 193.08,
+          "y": 158.91,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "top_edge",
+          "x": 105.08,
+          "y": 137.54,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 105.08,
+          "y": 178.96,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 105.08,
+          "y": 158.91,
+          "openedOrigin": "home",
+          "seqUnchanged": true
+        }
+      ],
+      "homeNegChecks": [
+        {
+          "name": "below_signpost_outside",
+          "x": 105.08,
+          "y": 187.29,
+          "expectedRoute": "home",
+          "actualRoute": "home",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderLvCircle",
+          "x": 37.91,
+          "y": 108,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_HeaderPlayerPill",
+          "x": 141.33,
+          "y": 108,
+          "expectedRoute": "stats",
+          "actualRoute": "stats",
+          "notWorldmap": true,
+          "seqUnchanged": true
+        }
+      ],
+      "gearCycleRegionLocalSize": [
+        146,
+        92
+      ],
+      "gearCycleRegionVisualSize": [
+        140,
+        44
+      ],
+      "gearCycleRegionCssSize": [
+        79.08,
+        49.83
+      ],
+      "gearCutawayGapLogicalPx": 8,
+      "gearPositiveCount": 5,
+      "gearNegativeCount": 5,
+      "gearPosChecks": [
+        {
+          "name": "left_edge",
+          "x": 184.46,
+          "y": 120.25,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_edge",
+          "x": 257.54,
+          "y": 120.25,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "upper_expanded_hit_band",
+          "x": 221,
+          "y": 98.86,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "lower_expanded_hit_band",
+          "x": 221,
+          "y": 135.69,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        },
+        {
+          "name": "center",
+          "x": 221,
+          "y": 120.25,
+          "openedOrigin": "gear",
+          "seqUnchanged": true
+        }
+      ],
+      "gearNegChecks": [
+        {
+          "name": "adjacent_BtnUnlockRegion",
+          "x": 306.59,
+          "y": 114.29,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "outside_left_of_BtnCycleRegion",
+          "x": 176.46,
+          "y": 120.25,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "right_gap_to_unlock",
+          "x": 264.34,
+          "y": 120.25,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "bottom_gap_to_cutaway",
+          "x": 221,
+          "y": 147.33,
+          "stayedGear": true,
+          "seqUnchanged": true
+        },
+        {
+          "name": "adjacent_BtnCyclePos",
+          "x": 338,
+          "y": 141.38,
+          "stayedGear": true,
+          "cycledDraftPosition": "position.pond.shore -> position.pond.deep",
+          "seqUnchanged": true
+        }
+      ],
+      "overall": "PASS"
+    },
+    "overall": "PASS"
+  },
+  "obs01VisualGeometry": {
+    "320x568": {
+      "bobberClearanceLogicalPx": 31.71,
+      "mapGraphicsVerified": true,
+      "drawerShoreRulerNonOverlapping": true,
+      "gearCutawayClearanceLogicalPx": 7.98,
+      "overall": "PASS"
+    },
+    "360x640": {
+      "bobberClearanceLogicalPx": 31.44,
+      "mapGraphicsVerified": true,
+      "drawerShoreRulerNonOverlapping": true,
+      "gearCutawayClearanceLogicalPx": 8,
+      "overall": "PASS"
+    },
+    "430x900": {
+      "bobberClearanceLogicalPx": 31.44,
+      "mapGraphicsVerified": true,
+      "drawerShoreRulerNonOverlapping": true,
+      "gearCutawayClearanceLogicalPx": 8,
+      "overall": "PASS"
+    },
+    "390x840_951x2048ratio": {
+      "bobberClearanceLogicalPx": 31.44,
+      "mapGraphicsVerified": true,
+      "drawerShoreRulerNonOverlapping": true,
+      "gearCutawayClearanceLogicalPx": 8,
+      "overall": "PASS"
+    },
+    "drawerDeep8_5mRulerNonOverlapping": true,
+    "overall": "PASS"
+  },
+  "screenshots": [
+    {
+      "file": "b5b_r1_320x568_drawer_scrolled.png",
+      "bytes": 564541,
+      "width": 640,
+      "height": 1136,
+      "sha256": "51c5eb62b2c259492cb3d9def51298203fdf0d4a85a1c48e25d4b5c62bae6d49"
+    },
+    {
+      "file": "b5b_r1_320x568_drawer_shore.png",
+      "bytes": 564394,
+      "width": 640,
+      "height": 1136,
+      "sha256": "0b44aa392b336505a718f5e562b4c6fb9b86becde53a9668705c0a2e7b539091"
+    },
+    {
+      "file": "b5b_r1_320x568_worldmap.png",
+      "bytes": 1013885,
+      "width": 640,
+      "height": 1136,
+      "sha256": "d35cf91d481b9efa88bbe6c4585b047d9af0b7aa7110ccb56a598fe58fee062b"
+    },
+    {
+      "file": "b5b_r1_360x640_worldmap.png",
+      "bytes": 1214815,
+      "width": 720,
+      "height": 1280,
+      "sha256": "36450a19cd9992653cda25d19db75fed0a0f570cb77e0abcdaa14bd29c164f69"
+    },
+    {
+      "file": "b5b_r1_390x840_951x2048ratio_drawer_shore.png",
+      "bytes": 984522,
+      "width": 780,
+      "height": 1680,
+      "sha256": "ec0cf3b67a3abef12936f39e472e7db05b65129fd2fa611161ef59f879e90528"
+    },
+    {
+      "file": "b5b_r1_390x840_951x2048ratio_worldmap.png",
+      "bytes": 1590697,
+      "width": 780,
+      "height": 1680,
+      "sha256": "a00ac3ae3c6cdfda665a12ad4b6725d8d09e93f744bb19ba0cfe6fdf356c0df5"
+    },
+    {
+      "file": "b5b_r1_390x840_drawer_deep.png",
+      "bytes": 991612,
+      "width": 780,
+      "height": 1680,
+      "sha256": "372f59130f5592af1b8dbed11657b1d20c4d8b8788e661d32b452ee52150224a"
+    },
+    {
+      "file": "b5b_r1_390x840_drawer_scrolled.png",
+      "bytes": 966396,
+      "width": 780,
+      "height": 1680,
+      "sha256": "dabacf39fc1b8bf8fbc2ba91fd0a94293bb05091b4b703da5e3cb3f048e2bf71"
+    },
+    {
+      "file": "b5b_r1_390x840_gear_draft_disabled.png",
+      "bytes": 503126,
+      "width": 780,
+      "height": 1680,
+      "sha256": "3cd693ee2e422bcde451e0856f2ddd97f930eeeac98336cfa265d9ba2f605ce0"
+    },
+    {
+      "file": "b5b_r1_390x840_gear_entry.png",
+      "bytes": 488998,
+      "width": 780,
+      "height": 1680,
+      "sha256": "8d30076d36498ffadb2aeff4299f700836d218570fc95de32dbad6734b548fbe"
+    },
+    {
+      "file": "b5b_r1_390x840_home_entry.png",
+      "bytes": 1318703,
+      "width": 780,
+      "height": 1680,
+      "sha256": "be95cbb933f34fb0afd2d20c9a8ac8c1beb40befb13a8f5d50a6cfb5fafe6159"
+    },
+    {
+      "file": "b5b_r1_390x840_unlock_confirm.png",
+      "bytes": 482475,
+      "width": 780,
+      "height": 1680,
+      "sha256": "77790adea0bbee70228ed60ae0385b9f08ffbc03deaeca5429536a32d6f1d631"
+    },
+    {
+      "file": "b5b_r1_390x840_worldmap_river_current.png",
+      "bytes": 1587894,
+      "width": 780,
+      "height": 1680,
+      "sha256": "bb510909800c7536e31779c13f530a0d9ec2aea9446cd589eee302569bfa9f5b"
+    },
+    {
+      "file": "b5b_r1_430x900_worldmap.png",
+      "bytes": 1796766,
+      "width": 860,
+      "height": 1800,
+      "sha256": "3653f0619e6737ebc06e7389ca25ebf9df52c43ad0a08b5334db97fe76d66388"
+    }
+  ]
+}

@@ -1,0 +1,919 @@
+{
+  "schema": "b5-b-r1-four-targets-and-tests-summary-v1",
+  "originalArtifacts": {
+    "reconciliation": {
+      "logicalPath": "<AUTH03_ROOT>/existing-evidence-reconciliation.json",
+      "bytes": 29906,
+      "sha256": "c7f3f099648fbaea6d0932a5c5a76219be54cbe7e320a73c252d94b4c3898006"
+    },
+    "stage3BuildsSummary": {
+      "logicalPath": "<R1_RUNS_ROOT>/logs/stage3-builds-summary.json",
+      "bytes": 4711,
+      "sha256": "7bf4127b77b9a80d7e489f99cfd6f8c2d7f80b228b7aa68f547a662accdf0879"
+    },
+    "stage3ChecksSummary": {
+      "logicalPath": "<R1_RUNS_ROOT>/test-r2/logs/stage3-checks-summary.json",
+      "bytes": 5952,
+      "sha256": "8b0a51ac7cc127462e936c53f2089bce40b31ba65b03dd0360f231ca853fb4df"
+    }
+  },
+  "redactionDiff": [
+    "Replaced absolute local paths with logical placeholders",
+    "Omitted raw stdout/stderr paths and per-file manifests; retained exact totals, digests, package deltas, and exit codes"
+  ],
+  "fixedEngineeringCandidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "typecheckAndTests": {
+    "tscListedFiles": 280,
+    "totalSuites": 10,
+    "totalTestsPassed": 102,
+    "totalTestsFailed": 0,
+    "checks": [
+      {
+        "id": "01-tsc-typecheck-r4",
+        "startUtc": "2027-01-01T10:22:08.9649564Z",
+        "endUtc": "2027-01-01T10:22:12.0970828Z",
+        "exitCode": 0,
+        "listedFiles": 280
+      },
+      {
+        "id": "02-suite-b5-b",
+        "startUtc": "2027-01-01T10:22:12.1674172Z",
+        "endUtc": "2027-01-01T10:22:19.8217177Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 12,
+          "suites": 1,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "03-suite-b5-a",
+        "startUtc": "2027-01-01T10:22:19.8316337Z",
+        "endUtc": "2027-01-01T10:22:25.6095006Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 5,
+          "suites": 1,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "04-suite-b4-r1",
+        "startUtc": "2027-01-01T10:22:25.6234337Z",
+        "endUtc": "2027-01-01T10:22:32.6302646Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 7,
+          "suites": 1,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "05-suite-fe-ui-001",
+        "startUtc": "2027-01-01T10:22:32.6462965Z",
+        "endUtc": "2027-01-01T10:22:39.0741083Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 33,
+          "suites": 6,
+          "pass": 33,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "06-suite-fe-ui-002",
+        "startUtc": "2027-01-01T10:22:39.0852229Z",
+        "endUtc": "2027-01-01T10:22:44.4727028Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 3,
+          "suites": 1,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "07-suite-b1",
+        "startUtc": "2027-01-01T10:22:44.4839610Z",
+        "endUtc": "2027-01-01T10:22:49.7137893Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 5,
+          "suites": 1,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "08-suite-b2",
+        "startUtc": "2027-01-01T10:22:49.7250176Z",
+        "endUtc": "2027-01-01T10:22:55.2996648Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 9,
+          "suites": 1,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "09-suite-b3",
+        "startUtc": "2027-01-01T10:22:55.3106065Z",
+        "endUtc": "2027-01-01T10:23:02.0788309Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 15,
+          "suites": 3,
+          "pass": 15,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "10-suite-b4",
+        "startUtc": "2027-01-01T10:23:02.0883279Z",
+        "endUtc": "2027-01-01T10:23:08.3533159Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 7,
+          "suites": 1,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "11-suite-fe-003",
+        "startUtc": "2027-01-01T10:23:08.3595983Z",
+        "endUtc": "2027-01-01T10:23:13.0659278Z",
+        "exitCode": 0,
+        "nodeTest": {
+          "tests": 6,
+          "suites": 2,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    ]
+  },
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "target": "web-mobile-fe003-dev",
+      "dirPath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\web-mobile-fe003-dev",
+      "provenancePath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json",
+      "provenanceBytes": 128949,
+      "provenanceSha256": "8c016ac538c29fb97722a3580a222d81cc4219764ef1154ccd889c96a8d3007b",
+      "schema": "fe003-build-artifact-provenance-v1",
+      "builtAtUtc": "2027-01-01T10:27:21.354Z",
+      "buildStatus": "PASS",
+      "isFormalTarget": false,
+      "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+      "candidateMatch": true,
+      "be009FrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "be009CombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "cleanBuildInputs": true,
+      "inputFileCount": 756,
+      "inputDigestSha256": "b47b16bd794572c0bf8309a6a86218aa2ba39c20d53d3763e802be5118e072dc",
+      "stagingProvenanceSource": "CLEAN_SOURCE_BUILD",
+      "verification": {
+        "cocosRawExitCode": 36,
+        "missingClassDetected": false,
+        "buildDurationMs": 86192,
+        "structuralIsolationAuditStatus": "PASS",
+        "wechatStaticAuditStatus": "N/A",
+        "runtimeProvenanceVerified": true
+      },
+      "recordedFileCount": 593,
+      "actualFileCount": 593,
+      "fileCountMatch": true,
+      "recordedTotalBytes": 7163331,
+      "actualTotalBytes": 7163331,
+      "totalBytesMatch": true,
+      "recordedBundleDigestSha256": "e3d97da7ac1094c129b5e4b6f161dc41a6026d6abf6cfaff66ad2416dca626f4",
+      "actualBundleDigestSha256": "e3d97da7ac1094c129b5e4b6f161dc41a6026d6abf6cfaff66ad2416dca626f4",
+      "bundleDigestMatch": true,
+      "recordedFilesArrayCount": 593,
+      "perFileMatchCount": 593,
+      "missingInDiskCount": 0,
+      "extraOnDiskCount": 0,
+      "changedFilesCount": 0,
+      "manifestPath": "<AUTH03_ROOT>\\manifests\\web-mobile-fe003-dev-manifest.json",
+      "manifestSha256": "413611805e92a148f993d9da0068025dbc049cd6dfdeea9d980c918dfd33f669"
+    },
+    "web-mobile": {
+      "target": "web-mobile",
+      "dirPath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\web-mobile",
+      "provenancePath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json",
+      "provenanceBytes": 128888,
+      "provenanceSha256": "8572df0303c0259011e772490ebccd295e50d8776b8b2a9dd8cc08040e21e8ad",
+      "schema": "fe003-build-artifact-provenance-v1",
+      "builtAtUtc": "2027-01-01T10:29:07.672Z",
+      "buildStatus": "PASS",
+      "isFormalTarget": true,
+      "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+      "candidateMatch": true,
+      "be009FrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "be009CombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "cleanBuildInputs": true,
+      "inputFileCount": 754,
+      "inputDigestSha256": "ca459f945b3d4d34914372a7a553cbdaeab45e296da3f9ceb3173dcbcd5a54ba",
+      "stagingProvenanceSource": "CLEAN_SOURCE_BUILD",
+      "verification": {
+        "cocosRawExitCode": 36,
+        "missingClassDetected": false,
+        "buildDurationMs": 84997,
+        "structuralIsolationAuditStatus": "PASS",
+        "wechatStaticAuditStatus": "N/A",
+        "runtimeProvenanceVerified": true
+      },
+      "recordedFileCount": 593,
+      "actualFileCount": 593,
+      "fileCountMatch": true,
+      "recordedTotalBytes": 7141560,
+      "actualTotalBytes": 7141560,
+      "totalBytesMatch": true,
+      "recordedBundleDigestSha256": "ccd9563122913d2ec1a1d15f2fe3980362f09d1e59fe7a3dec051630bfc922c9",
+      "actualBundleDigestSha256": "ccd9563122913d2ec1a1d15f2fe3980362f09d1e59fe7a3dec051630bfc922c9",
+      "bundleDigestMatch": true,
+      "recordedFilesArrayCount": 593,
+      "perFileMatchCount": 593,
+      "missingInDiskCount": 0,
+      "extraOnDiskCount": 0,
+      "changedFilesCount": 0,
+      "manifestPath": "<AUTH03_ROOT>\\manifests\\web-mobile-manifest.json",
+      "manifestSha256": "e9072633b6a04a3f6e3545f90aecd309a5c5116c4a508686e5e61575baff0ca8"
+    },
+    "wechatgame": {
+      "target": "wechatgame",
+      "dirPath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\wechatgame",
+      "provenancePath": "<R1_BUILD_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json",
+      "provenanceBytes": 133985,
+      "provenanceSha256": "77a86e84cfd9900a17cc29caec7b44f7d0c7f8832d7c1f2d59ceb60c0d8ee8dc",
+      "schema": "fe003-build-artifact-provenance-v1",
+      "builtAtUtc": "2027-01-01T10:30:54.242Z",
+      "buildStatus": "PASS",
+      "isFormalTarget": true,
+      "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+      "candidateMatch": true,
+      "be009FrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "be009CombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "cleanBuildInputs": true,
+      "inputFileCount": 760,
+      "inputDigestSha256": "a8c408f590ab1c6d4801206dd77be5bc9fa6fbf1d3e4738a3465232892e83f92",
+      "stagingProvenanceSource": "CLEAN_SOURCE_BUILD",
+      "verification": {
+        "cocosRawExitCode": 36,
+        "missingClassDetected": false,
+        "buildDurationMs": 84457,
+        "structuralIsolationAuditStatus": "PASS",
+        "wechatStaticAuditStatus": "PASS",
+        "runtimeProvenanceVerified": true
+      },
+      "recordedFileCount": 605,
+      "actualFileCount": 605,
+      "fileCountMatch": true,
+      "recordedTotalBytes": 7073142,
+      "actualTotalBytes": 7073142,
+      "totalBytesMatch": true,
+      "recordedBundleDigestSha256": "eafa809d6bfc36a3887277c92a4ba9b22e05ccd7557d6f9fdaf2447f1021d993",
+      "actualBundleDigestSha256": "eafa809d6bfc36a3887277c92a4ba9b22e05ccd7557d6f9fdaf2447f1021d993",
+      "bundleDigestMatch": true,
+      "recordedFilesArrayCount": 605,
+      "perFileMatchCount": 605,
+      "missingInDiskCount": 0,
+      "extraOnDiskCount": 0,
+      "changedFilesCount": 0,
+      "manifestPath": "<AUTH03_ROOT>\\manifests\\wechatgame-manifest.json",
+      "manifestSha256": "12dc0207dfa7b5aded1e7bb6589653393361473e837b08551d8eb1aae56f6e02"
+    },
+    "wx-v1-dev": {
+      "target": "wx-v1-dev",
+      "dirPath": "<R1_RUNS_ROOT>\\wx-v1-dev\\run-20270101102339-dd9568\\output\\wechatgame-v1-dev",
+      "provenancePath": "<R1_RUNS_ROOT>\\wx-v1-dev\\run-20270101102339-dd9568\\records\\build-record.json",
+      "provenanceBytes": 312911,
+      "provenanceSha256": "fbaf9c2f887a3f857ebbe7ae129d7f206a93de23283c7356f3f0646b9a8b6dc8",
+      "schema": "wx-v1-dev-build-provenance-v1",
+      "builtAtUtc": null,
+      "buildStatus": "PASS",
+      "isFormalTarget": false,
+      "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+      "candidateMatch": true,
+      "be009FrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "be009CombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "cleanBuildInputs": null,
+      "inputFileCount": null,
+      "inputDigestSha256": null,
+      "stagingProvenanceSource": null,
+      "verification": {
+        "syncExitCode": 0,
+        "syncDurationMs": 13551,
+        "cocosRawExitCode": 36,
+        "cocosBuildDurationMs": 84325,
+        "missingClassDetected": false,
+        "staticChecksPassed": true,
+        "staticChecks": {
+          "ok": true,
+          "checks": [
+            {
+              "name": "required_file:game.js",
+              "status": "PASS",
+              "detail": "present"
+            },
+            {
+              "name": "required_file:game.json",
+              "status": "PASS",
+              "detail": "present"
+            },
+            {
+              "name": "required_file:project.config.json",
+              "status": "PASS",
+              "detail": "present"
+            },
+            {
+              "name": "required_file:src/settings.json",
+              "status": "PASS",
+              "detail": "present"
+            },
+            {
+              "name": "required_file:assets/main/index.js",
+              "status": "PASS",
+              "detail": "present"
+            },
+            {
+              "name": "project_config_game_and_expected_appid",
+              "status": "PASS",
+              "detail": "compileType=game appidMatchesExpected=true"
+            },
+            {
+              "name": "game_json_no_dev_subpackages",
+              "status": "PASS",
+              "detail": "[{\"name\":\"resources\",\"root\":\"subpackages/resources/\"}]"
+            },
+            {
+              "name": "launch_scene_is_fe003_dev_copy",
+              "status": "PASS",
+              "detail": "launchScene=d<LOCAL_PATH_REDACTED>"
+            },
+            {
+              "name": "zero_forbidden_dev_control_markers",
+              "status": "PASS",
+              "detail": "0 forbidden markers"
+            },
+            {
+              "name": "required_boot_and_be009_symbols_present",
+              "status": "PASS",
+              "detail": "all required symbols present"
+            },
+            {
+              "name": "main_bundle_zero_external_storage_io",
+              "status": "PASS",
+              "detail": "0 external storage/file IO tokens in assets/main/index.js"
+            },
+            {
+              "name": "main_bundle_has_wx_v1_boot_entry",
+              "status": "PASS",
+              "detail": "WxV1DevBootEntry present in main bundle"
+            }
+          ],
+          "failures": []
+        }
+      },
+      "recordedFileCount": 598,
+      "actualFileCount": 598,
+      "fileCountMatch": true,
+      "recordedTotalBytes": 7084268,
+      "actualTotalBytes": 7084268,
+      "totalBytesMatch": true,
+      "recordedBundleDigestSha256": "82efce0ee4829c944d959f7265e2b7616779de5a1a0c7594e5db50ae27cfb0ea",
+      "actualBundleDigestSha256": "82efce0ee4829c944d959f7265e2b7616779de5a1a0c7594e5db50ae27cfb0ea",
+      "bundleDigestMatch": true,
+      "recordedFilesArrayCount": 598,
+      "perFileMatchCount": 598,
+      "missingInDiskCount": 0,
+      "extraOnDiskCount": 0,
+      "changedFilesCount": 0,
+      "manifestPath": "<AUTH03_ROOT>\\manifests\\wx-v1-dev-manifest.json",
+      "manifestSha256": "51f9ed47e95a098819a447d6e80cf2b5972bde94d5b74f988aef48661ad04205"
+    }
+  },
+  "formalWechatgameAudit": {
+    "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+    "b5aBaselineCandidateSha": "b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc",
+    "b5aOnDiskDigestMatch": true,
+    "b5aBundleDigestSha256": "5a7589b9d4fb3ce216b7afb7107260fae46c495088892be6eb94c809b1066633",
+    "b5bPackages": {
+      "main": {
+        "name": "main",
+        "root": "",
+        "fileCount": 24,
+        "totalBytes": 2923992,
+        "budgetBytes": 4194304,
+        "headroomBytes": 1270312,
+        "within4MiB": true
+      },
+      "resources": {
+        "name": "resources",
+        "root": "subpackages/resources/",
+        "fileCount": 574,
+        "totalBytes": 4146553,
+        "budgetBytes": 4194304,
+        "headroomBytes": 47751,
+        "within4MiB": true
+      },
+      "spike-pack": {
+        "name": "spike-pack",
+        "root": "subpackages/spike-pack/",
+        "fileCount": 7,
+        "totalBytes": 2597,
+        "budgetBytes": 4194304,
+        "headroomBytes": 4191707,
+        "within4MiB": true
+      }
+    },
+    "b5bTotalFileCount": 605,
+    "b5bTotalBytes": 7073142,
+    "b5bHeadroomAgainst20MiB": 13898378,
+    "b5aPackages": {
+      "main": {
+        "name": "main",
+        "root": "",
+        "fileCount": 24,
+        "totalBytes": 2862381,
+        "budgetBytes": 4194304,
+        "headroomBytes": 1331923,
+        "within4MiB": true
+      },
+      "resources": {
+        "name": "resources",
+        "root": "subpackages/resources/",
+        "fileCount": 568,
+        "totalBytes": 3879517,
+        "budgetBytes": 4194304,
+        "headroomBytes": 314787,
+        "within4MiB": true
+      },
+      "spike-pack": {
+        "name": "spike-pack",
+        "root": "subpackages/spike-pack/",
+        "fileCount": 7,
+        "totalBytes": 2597,
+        "budgetBytes": 4194304,
+        "headroomBytes": 4191707,
+        "within4MiB": true
+      }
+    },
+    "b5aTotalFileCount": 599,
+    "b5aTotalBytes": 6744495,
+    "vsB5A": {
+      "packageDeltas": {
+        "main": {
+          "b5aFileCount": 24,
+          "b5bFileCount": 24,
+          "deltaFileCount": 0,
+          "b5aBytes": 2862381,
+          "b5bBytes": 2923992,
+          "deltaBytes": 61611,
+          "b5bHeadroom4MiB": 1270312
+        },
+        "resources": {
+          "b5aFileCount": 568,
+          "b5bFileCount": 574,
+          "deltaFileCount": 6,
+          "b5aBytes": 3879517,
+          "b5bBytes": 4146553,
+          "deltaBytes": 267036,
+          "b5bHeadroom4MiB": 47751
+        },
+        "spike-pack": {
+          "b5aFileCount": 7,
+          "b5bFileCount": 7,
+          "deltaFileCount": 0,
+          "b5aBytes": 2597,
+          "b5bBytes": 2597,
+          "deltaBytes": 0,
+          "b5bHeadroom4MiB": 4191707
+        },
+        "total": {
+          "b5aFileCount": 599,
+          "b5bFileCount": 605,
+          "deltaFileCount": 6,
+          "b5aBytes": 6744495,
+          "b5bBytes": 7073142,
+          "deltaBytes": 328647,
+          "b5bHeadroom20MiB": 13898378
+        }
+      },
+      "counts": {
+        "added": 7,
+        "addedUniqueContent": 7,
+        "renamedIdenticalSha": 0,
+        "removed": 1,
+        "modified": 2,
+        "unchanged": 596
+      },
+      "largestAdded": [
+        {
+          "relativePath": "subpackages/resources/native/f3/f34ac8e2-310c-45e2-875f-40b07f35d992.png",
+          "pkg": "resources",
+          "bytes": 250192,
+          "deltaBytes": 250192,
+          "sha256": "8f1cbee50cd9446db137c59bd66c597fe5c4e3bcdad1e7abb2c86d2f15215bea",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        },
+        {
+          "relativePath": "subpackages/resources/native/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa.png",
+          "pkg": "resources",
+          "bytes": 14942,
+          "deltaBytes": 14942,
+          "sha256": "fa89041b8ec41b1e36097cb6c3be0aebe04a3b8f9fc707a8a2aac5c43b73532d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/04/04c6758af.json",
+          "pkg": "resources",
+          "bytes": 8203,
+          "deltaBytes": 8203,
+          "sha256": "03b95ed4a7e6e1ff40b982c1810e0080a45ecc3c390c40c5f56a1f2868803f43",
+          "sourceAssetPath": null
+        },
+        {
+          "relativePath": "subpackages/resources/import/f3/f34ac8e2-310c-45e2-875f-40b07f35d992@f9941.json",
+          "pkg": "resources",
+          "bytes": 584,
+          "deltaBytes": 584,
+          "sha256": "2f8c1c4c00306b0aed420a725e6caf73fc98797ca51f79bc3a700000c788230d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa@f9941.json",
+          "pkg": "resources",
+          "bytes": 574,
+          "deltaBytes": 574,
+          "sha256": "cee7aece4be1ca8629cbe7944ed305d477d08e834a00975b2af759ccdf9d2615",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa.json",
+          "pkg": "resources",
+          "bytes": 72,
+          "deltaBytes": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/f3/f34ac8e2-310c-45e2-875f-40b07f35d992.json",
+          "pkg": "resources",
+          "bytes": 72,
+          "deltaBytes": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        }
+      ],
+      "largestAddedUniqueContent": [
+        {
+          "relativePath": "subpackages/resources/native/f3/f34ac8e2-310c-45e2-875f-40b07f35d992.png",
+          "pkg": "resources",
+          "bytes": 250192,
+          "deltaBytes": 250192,
+          "sha256": "8f1cbee50cd9446db137c59bd66c597fe5c4e3bcdad1e7abb2c86d2f15215bea",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        },
+        {
+          "relativePath": "subpackages/resources/native/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa.png",
+          "pkg": "resources",
+          "bytes": 14942,
+          "deltaBytes": 14942,
+          "sha256": "fa89041b8ec41b1e36097cb6c3be0aebe04a3b8f9fc707a8a2aac5c43b73532d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/04/04c6758af.json",
+          "pkg": "resources",
+          "bytes": 8203,
+          "deltaBytes": 8203,
+          "sha256": "03b95ed4a7e6e1ff40b982c1810e0080a45ecc3c390c40c5f56a1f2868803f43",
+          "sourceAssetPath": null
+        },
+        {
+          "relativePath": "subpackages/resources/import/f3/f34ac8e2-310c-45e2-875f-40b07f35d992@f9941.json",
+          "pkg": "resources",
+          "bytes": 584,
+          "deltaBytes": 584,
+          "sha256": "2f8c1c4c00306b0aed420a725e6caf73fc98797ca51f79bc3a700000c788230d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa@f9941.json",
+          "pkg": "resources",
+          "bytes": 574,
+          "deltaBytes": 574,
+          "sha256": "cee7aece4be1ca8629cbe7944ed305d477d08e834a00975b2af759ccdf9d2615",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/8c/8c3fb0d1-557a-40c0-a376-ae707754b5fa.json",
+          "pkg": "resources",
+          "bytes": 72,
+          "deltaBytes": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_water_ruler.png"
+        },
+        {
+          "relativePath": "subpackages/resources/import/f3/f34ac8e2-310c-45e2-875f-40b07f35d992.json",
+          "pkg": "resources",
+          "bytes": 72,
+          "deltaBytes": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d",
+          "sourceAssetPath": "resources/ui/worldmap/worldmap_valley_base.png"
+        }
+      ],
+      "largestModifiedByAbsDelta": [
+        {
+          "relativePath": "assets/main/index.js",
+          "pkg": "main",
+          "b5aBytes": 975890,
+          "b5bBytes": 1037501,
+          "deltaBytes": 61611
+        },
+        {
+          "relativePath": "subpackages/resources/config.json",
+          "pkg": "resources",
+          "b5aBytes": 47162,
+          "b5bBytes": 47676,
+          "deltaBytes": 514
+        }
+      ],
+      "largestRemoved": [
+        {
+          "relativePath": "subpackages/resources/import/0a/0a16ceded.json",
+          "pkg": "resources",
+          "bytes": 8117,
+          "deltaBytes": -8117,
+          "sha256": "39782994e5a7a00e26a2ee585f0dec263df6479f7096989b3716412372142e96"
+        }
+      ]
+    },
+    "vsWxV1Dev": {
+      "wxV1DevPackages": {
+        "main": {
+          "name": "main",
+          "root": "",
+          "fileCount": 24,
+          "totalBytes": 2937715,
+          "budgetBytes": 4194304,
+          "headroomBytes": 1256589,
+          "within4MiB": true
+        },
+        "resources": {
+          "name": "resources",
+          "root": "subpackages/resources/",
+          "fileCount": 574,
+          "totalBytes": 4146553,
+          "budgetBytes": 4194304,
+          "headroomBytes": 47751,
+          "within4MiB": true
+        }
+      },
+      "packageDeltas": {
+        "main": {
+          "b5aFileCount": 24,
+          "b5bFileCount": 24,
+          "deltaFileCount": 0,
+          "b5aBytes": 2937715,
+          "b5bBytes": 2923992,
+          "deltaBytes": -13723,
+          "b5bHeadroom4MiB": 1270312
+        },
+        "resources": {
+          "b5aFileCount": 574,
+          "b5bFileCount": 574,
+          "deltaFileCount": 0,
+          "b5aBytes": 4146553,
+          "b5bBytes": 4146553,
+          "deltaBytes": 0,
+          "b5bHeadroom4MiB": 47751
+        },
+        "spike-pack": {
+          "b5aFileCount": 0,
+          "b5bFileCount": 7,
+          "deltaFileCount": 7,
+          "b5aBytes": 0,
+          "b5bBytes": 2597,
+          "deltaBytes": 2597,
+          "b5bHeadroom4MiB": 4191707
+        },
+        "total": {
+          "b5aFileCount": 598,
+          "b5bFileCount": 605,
+          "deltaFileCount": 7,
+          "b5aBytes": 7084268,
+          "b5bBytes": 7073142,
+          "deltaBytes": -11126,
+          "b5bHeadroom20MiB": 13898378
+        }
+      },
+      "counts": {
+        "added": 8,
+        "addedUniqueContent": 8,
+        "renamedIdenticalSha": 0,
+        "removed": 1,
+        "modified": 5,
+        "unchanged": 592
+      }
+    }
+  },
+  "buildsTimeline": [
+    {
+      "id": "21-build-wx-v1-dev",
+      "startUtc": "2027-01-01T10:23:39.4168447Z",
+      "endUtc": "2027-01-01T10:25:26.6698364Z",
+      "exitCode": 0
+    },
+    {
+      "id": "22-verify-wx-v1-dev",
+      "startUtc": "2027-01-01T10:25:26.7471868Z",
+      "endUtc": "2027-01-01T10:25:36.8386355Z",
+      "exitCode": 0
+    },
+    {
+      "id": "23-build-web-mobile-fe003-dev",
+      "startUtc": "2027-01-01T10:25:36.9650506Z",
+      "endUtc": "2027-01-01T10:27:22.9640338Z",
+      "exitCode": 0
+    },
+    {
+      "id": "24-verify-web-mobile-fe003-dev",
+      "startUtc": "2027-01-01T10:27:22.9701209Z",
+      "endUtc": "2027-01-01T10:27:24.5954520Z",
+      "exitCode": 0
+    },
+    {
+      "id": "25-build-web-mobile",
+      "startUtc": "2027-01-01T10:27:24.7134522Z",
+      "endUtc": "2027-01-01T10:29:09.2802543Z",
+      "exitCode": 0
+    },
+    {
+      "id": "26-verify-web-mobile",
+      "startUtc": "2027-01-01T10:29:09.2907644Z",
+      "endUtc": "2027-01-01T10:29:11.0260109Z",
+      "exitCode": 0
+    },
+    {
+      "id": "27-build-wechatgame",
+      "startUtc": "2027-01-01T10:29:11.1559556Z",
+      "endUtc": "2027-01-01T10:30:55.8766441Z",
+      "exitCode": 0
+    },
+    {
+      "id": "28-verify-wechatgame",
+      "startUtc": "2027-01-01T10:30:55.8872351Z",
+      "endUtc": "2027-01-01T10:30:57.6994609Z",
+      "exitCode": 0
+    }
+  ],
+  "webSelfcheckAndR1R2HistoryAudit": {
+    "preservedWithoutRerun": true,
+    "exitCodeSourcesFound": [
+      {
+        "file": "logs\\stage3-builds-summary.json",
+        "mentionsStep30To33": false
+      }
+    ],
+    "outerShellExitCodes": {
+      "30-web-r1-selfcheck": "UNKNOWN (no wrapper summary JSON on disk; err log shows uncaught ERR_ASSERTION at line 652:10)",
+      "30-web-r1-selfcheck-r2": "UNKNOWN (no wrapper summary JSON on disk; out log shows PASS 45/45, err log 0 B)",
+      "31-web-r1-acceptance": "UNKNOWN (no wrapper summary JSON on disk; err log shows uncaught ERR_ASSERTION at line 1228:16)",
+      "32-web-r2-selfcheck": "UNKNOWN (no wrapper summary JSON on disk; out log shows PASS 45/45, err log 0 B)",
+      "33-web-r2-acceptance": "UNKNOWN (no wrapper summary JSON on disk; out log shows PASS shots=14 errors=0, err log 0 B)"
+    },
+    "preFixR1ScriptVersionAt103514Z": {
+      "sha256": "UNKNOWN",
+      "reason": "run_b5b_r1_web_acceptance.mjs was modified in-place at 2027-01-01T10:35:33.071Z after 30-web-r1-selfcheck failed at 2027-01-01T10:35:14.846Z",
+      "observedFailureLine": "run_b5b_r1_web_acceptance.mjs:652:10 (Provenance SHA mismatch: undefined !== 4b01e3f91435a33a5d145a1eedfabae4c8b713c3)",
+      "currentLine651To652": "const provSha = prov.frontendCandidateSha; assert.equal(provSha, EXPECTED_SHA, ...)"
+    },
+    "postFixR1VsR2ScriptDiffSummary": [
+      "OUT_ROOT changed from platform-acceptance/web-r1 to platform-acceptance/web-r2; domainMain prefix changed from b5b_r1_web_ to b5b_r1_web_r2_",
+      "Home counter-example expectations updated: adjacent_HeaderLvCircle and adjacent_HeaderPlayerPill expect route=stats (not worldmap, zero command dispatch) then navigate back to home; below_signpost_outside and upper_gap expect route=home",
+      "Gear counter-example checks expanded to include active adjacent_BtnCyclePos (stays on gear, cycles draft position, zero command dispatch, then restores shore)"
+    ],
+    "timeline": [
+      {
+        "role": "step30_selfcheck_fail_out",
+        "path": "<R1_RUNS_ROOT>\\logs\\30-web-r1-selfcheck.out.log",
+        "mtimeUtc": "2027-01-01T10:35:14.745Z",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "step30_selfcheck_fail_err",
+        "path": "<R1_RUNS_ROOT>\\logs\\30-web-r1-selfcheck.err.log",
+        "mtimeUtc": "2027-01-01T10:35:14.846Z",
+        "bytes": 952,
+        "sha256": "3552c1ca1f424787f43d0e48d67fe9c383f5ab607f67362b2bb28819754ad7d8"
+      },
+      {
+        "role": "script_r1_post_fix_on_disk",
+        "path": "<R1_RUNS_ROOT>\\scripts\\run_b5b_r1_web_acceptance.mjs",
+        "mtimeUtc": "2027-01-01T10:35:33.071Z",
+        "bytes": 98556,
+        "sha256": "2658a366aa29634581e8d591ce3d47094f26c259e7ade9f1fd57b709ac3dc546"
+      },
+      {
+        "role": "step30_r2_selfcheck_pass_out",
+        "path": "<R1_RUNS_ROOT>\\logs\\30-web-r1-selfcheck-r2.out.log",
+        "mtimeUtc": "2027-01-01T10:35:41.657Z",
+        "bytes": 84,
+        "sha256": "4a2f639d2923e21cb91ff99fcff51ca5b3e3a0c9046e93877f0e187fdc720385"
+      },
+      {
+        "role": "step30_r2_selfcheck_pass_err",
+        "path": "<R1_RUNS_ROOT>\\logs\\30-web-r1-selfcheck-r2.err.log",
+        "mtimeUtc": "2027-01-01T10:35:41.562Z",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "step31_web_r1_fail_out",
+        "path": "<R1_RUNS_ROOT>\\logs\\31-web-r1-acceptance.out.log",
+        "mtimeUtc": "2027-01-01T10:35:41.740Z",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "step31_web_r1_fail_err",
+        "path": "<R1_RUNS_ROOT>\\logs\\31-web-r1-acceptance.err.log",
+        "mtimeUtc": "2027-01-01T10:35:49.433Z",
+        "bytes": 423,
+        "sha256": "582448f527a92940498f9f6ca8c0e7524be8a0373b2b9c33470555d956d99490"
+      },
+      {
+        "role": "script_r2_on_disk",
+        "path": "<R1_RUNS_ROOT>\\scripts\\run_b5b_r1_web_acceptance_r2.mjs",
+        "mtimeUtc": "2027-01-01T10:36:25.664Z",
+        "bytes": 100711,
+        "sha256": "3468ad7a3e2e7acb2515368b27ef48ebb6163e1d449c215742ce8154d48727fc"
+      },
+      {
+        "role": "step32_web_r2_selfcheck_pass_out",
+        "path": "<R1_RUNS_ROOT>\\logs\\32-web-r2-selfcheck.out.log",
+        "mtimeUtc": "2027-01-01T10:36:34.643Z",
+        "bytes": 84,
+        "sha256": "4a2f639d2923e21cb91ff99fcff51ca5b3e3a0c9046e93877f0e187fdc720385"
+      },
+      {
+        "role": "step32_web_r2_selfcheck_pass_err",
+        "path": "<R1_RUNS_ROOT>\\logs\\32-web-r2-selfcheck.err.log",
+        "mtimeUtc": "2027-01-01T10:36:34.543Z",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "role": "step33_web_r2_pass_out",
+        "path": "<R1_RUNS_ROOT>\\logs\\33-web-r2-acceptance.out.log",
+        "mtimeUtc": "2027-01-01T10:37:54.983Z",
+        "bytes": 135,
+        "sha256": "37882d5b55041b12ba5ab226cfb176b0908e668d9db0b00ad9fd3b75ca9c97a7"
+      },
+      {
+        "role": "step33_web_r2_pass_err",
+        "path": "<R1_RUNS_ROOT>\\logs\\33-web-r2-acceptance.err.log",
+        "mtimeUtc": "2027-01-01T10:36:34.729Z",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  }
+}

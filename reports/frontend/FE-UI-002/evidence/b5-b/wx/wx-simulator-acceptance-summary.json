@@ -1,0 +1,408 @@
+{
+  "schema": "b5-b-r1-wx-simulator-acceptance-summary-v1",
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "authorizationRef": "B5-B-R1-AUTH-05",
+  "environment": {
+    "platform": "WeChat DevTools Simulator (Windows x64)",
+    "devtoolsVersion": "2.02.2612242 [win32-x64]",
+    "baseLibrary": "3.18.3 (2026.12.30 19:28:54)",
+    "runtimeHost": "WECHAT_DEVTOOLS",
+    "entry": "WxV1DevBootEntry (EXPLICIT_DEV_REAL_ENGINE)",
+    "storageIsolation": "Session-private in-memory SessionFilePort + SessionLock + unique SessionIdentity (zero wx.storage/real save access)",
+    "clockCalibration": "wx.getPerformance unit=ms divider=1 samples=3 wallElapsedMs=203 normalizedMs=207.1",
+    "consoleErrors": 0,
+    "consoleWarnings": 1,
+    "consoleWarningNote": "Platform HarmonyOS wx.getDeviceInfo() compatibility hint from base library 3.18.3",
+    "observedInitLogNote": "Initial console line logged fishTotal=err during bootstrap log formatting; subsequent runtime fish queries, warehouse 0/8->8/8->2/8->8/8, lock, batch sell, and collection discovery worked normally"
+  },
+  "timeBudgetAccounting": {
+    "activeWeChatBudgetMinutes": 90,
+    "ownerWaitWindowUtc": {
+      "start": "2027-01-02T13:29:46.0189884Z",
+      "end": "2027-01-02T13:31:12Z",
+      "elapsedApproxSec": 86,
+      "excludedFromActiveBudget": true
+    },
+    "activeSessionWindowUtc": {
+      "start": "2027-01-02T13:34:27Z",
+      "end": "2027-01-02T13:56:50Z",
+      "elapsedApproxMinutes": 22.4
+    },
+    "independentFormalProbes": 0
+  },
+  "viewportsCovered": [
+    {
+      "preset": "iPhone 12/13 (Pro)",
+      "logicalSize": "390x844",
+      "dpr": 3,
+      "capturedSize": "366x794",
+      "aspectRatioNote": "390/844=0.4621 vs target 951/2048=0.4644; exact 390x840 preset not built into DevTools (EVIDENCE_GAP matching B5-A)",
+      "notchAndHomeIndicator": true,
+      "status": "PASS"
+    },
+    {
+      "preset": "Custom 430x900",
+      "logicalSize": "430x900",
+      "dpr": 2,
+      "capturedSize": "382x799",
+      "notchAndHomeIndicator": false,
+      "status": "PASS"
+    },
+    {
+      "preset": "Custom 360x640",
+      "logicalSize": "360x640",
+      "dpr": 2,
+      "capturedSize": "388x691",
+      "notchAndHomeIndicator": false,
+      "status": "PASS"
+    },
+    {
+      "preset": "Custom 320x568",
+      "logicalSize": "320x568",
+      "dpr": 2,
+      "capturedSize": "342x610",
+      "notchAndHomeIndicator": false,
+      "status": "PASS"
+    }
+  ],
+  "realDeviceStatus": "NOT_RUN",
+  "interactiveFlowsVerifiedOnDisposableSave": {
+    "dualEntryAndReturnOrigin": {
+      "homeSignpostToWorldMap": "PASS (back button: <- 返回垂钓, Home tab highlighted, returned to Home)",
+      "gearEntryToWorldMap": "PASS (back button: <- 返回钓具, Gear tab highlighted, byte-identical return to Gear)",
+      "skyGapNonNavigation390x844": "PASS (winY=212 stayed on Home; winY=208 hit HeaderPlayerPill -> 角色成长; winY=218 hit expanded signpost >=88 logical px touch box -> WorldMap)"
+    },
+    "worldMapPublicBoundary": "PASS (only 2 public markers 静水鱼塘 & 清溪河湾; hidden 幽渊秘境 completely absent; full 5-region continuous waterway art rendered cleanly on all 4 presets)",
+    "drawerSpotAndAdmission": {
+      "pondShore": "PASS (3m cast, 4m depth, 5.0m line required -> 准入通过)",
+      "pondDeepWithStarterGear": "PASS (6m cast, 6m depth, 8.5m line required -> 抛距/水深/线长不足 warnings + orange 去换装 > button)",
+      "drawerScrolling": "PASS (verified scrolling on 390x844 and 320x568 revealing 可见鱼种线索 (2 种) while fixed action bar and 5 bottom nav tabs remain intact)",
+      "riverLockedPreview": "PASS (河湾浅滩 2m/2m/2.8m, 条件未满足 disabled CTA)"
+    },
+    "naturalVsOperationLedger": [
+      {
+        "step": "Initial boot (390x844)",
+        "category": "BASELINE",
+        "level": 1,
+        "gold": 300,
+        "warehouse": "0/8",
+        "baitConsumable": 0,
+        "note": "Fresh disposable in-memory session"
+      },
+      {
+        "step": "Natural catches #1-#2",
+        "category": "NATURAL_INCOME",
+        "level": 3,
+        "gold": 350,
+        "deltaGold": "+50",
+        "warehouse": "2/8",
+        "baitConsumable": 0,
+        "note": "池塘鲤鱼 172g (新纪录!, 金色异色) + level-up reward"
+      },
+      {
+        "step": "Natural catch #3-#8",
+        "category": "NATURAL_INCOME",
+        "level": 5,
+        "gold": 400,
+        "deltaGold": "+50",
+        "warehouse": "8/8",
+        "baitConsumable": 5,
+        "note": "Level-up rewards (+50 gold, +5 consumable bait) + natural warehouse-full auto-stop (仓库已满 · 策略: 停止作钓)"
+      },
+      {
+        "step": "Lock 170g gold variant & batch select",
+        "category": "PROTECTION",
+        "level": 5,
+        "gold": 400,
+        "deltaGold": "0",
+        "warehouse": "8/8",
+        "note": "已锁定 badge; 全选普通鱼 selected 批量出售 (6), auto-excluding locked & gold-variant fish"
+      },
+      {
+        "step": "Batch sell confirmation & commit",
+        "category": "OPERATION_INCOME",
+        "level": 5,
+        "gold": 547,
+        "deltaGold": "+147",
+        "warehouse": "2/8",
+        "note": "Modal confirmed 6 unlocked common fish (147 gold); both gold-variant fish (170g 已锁定 & 172g) preserved"
+      },
+      {
+        "step": "Shop purchase: 高强编织线",
+        "category": "OPERATION_SPEND",
+        "level": 5,
+        "gold": 487,
+        "deltaGold": "-60",
+        "warehouse": "2/8",
+        "note": "Owned in inventory"
+      },
+      {
+        "step": "Shop purchase: 进阶碳素竿",
+        "category": "OPERATION_SPEND",
+        "level": 5,
+        "gold": 407,
+        "deltaGold": "-80",
+        "warehouse": "2/8",
+        "note": "Owned in inventory"
+      },
+      {
+        "step": "Shop purchase: 精制红虫饵 x1",
+        "category": "OPERATION_SPEND",
+        "level": 5,
+        "gold": 397,
+        "deltaGold": "-10",
+        "warehouse": "2/8",
+        "baitConsumable": 6,
+        "note": "Bait count 5 -> 6"
+      },
+      {
+        "step": "River unlock modal -> Cancel",
+        "category": "CANCEL_NO_OP",
+        "level": 5,
+        "gold": 397,
+        "deltaGold": "0",
+        "warehouse": "2/8",
+        "note": "Byte-identical before/after PNG (335,454 B); zero deduction"
+      },
+      {
+        "step": "River unlock modal -> Confirm",
+        "category": "OPERATION_SPEND",
+        "level": 5,
+        "gold": 347,
+        "deltaGold": "-50",
+        "warehouse": "2/8",
+        "note": "Badge changed 可解锁 · 50金 -> 已解锁; NO auto-switch (静水鱼塘 stayed 当前所在)"
+      },
+      {
+        "step": "Manual switch to 清溪河湾 · 河湾浅滩",
+        "category": "MANUAL_SWITCH",
+        "level": 5,
+        "gold": 347,
+        "deltaGold": "0",
+        "warehouse": "2/8",
+        "note": "Home signpost updated to 清溪河湾 · 河湾浅滩 (近/浅)"
+      },
+      {
+        "step": "Resumed natural catches in River",
+        "category": "NATURAL_INCOME",
+        "level": 6,
+        "gold": 347,
+        "deltaGold": "0",
+        "warehouse": "8/8",
+        "note": "Caught 池塘鲤鱼 95g/102g onward until natural 8/8 full pause"
+      }
+    ],
+    "deleteSaveCancelCheck": "PASS (360x640 Reports -> 删除当前存档 -> confirmation modal displayed isolated session domain wxv1dev.b524bd8c-... & double-confirm notice -> 取消删除 verified byte-identical 136,231 B)"
+  },
+  "technicalDeviationsAndNotes": [
+    "Default Python 3.13 lacked Pillow; rewrote wx_b5b_capture.py using pure Python stdlib zlib/struct PNG I/O with strict in-memory titlebar PII redaction before saving PNGs.",
+    "WeChat DevTools 2.02.2612242 displayed a transient \"模拟器长时间没有响应\" popup twice during device preset reloads (430x900->360x640 and 320x568); dismissing popup and reloading (Ctrl+R) completed cleanly with zero game console errors.",
+    "Deleted 3 mis-timed/stale local captures (two overwritten on 390x844 after warehouse filled, one stale wx_390x844_reports.png) and all temporary wx_00_*.png probe/grid files before finalizing the 29 verified PNGs."
+  ],
+  "screenshots": [
+    {
+      "file": "wx_320x568_drawer_scrolled.png",
+      "bytes": 225093,
+      "width": 342,
+      "height": 610,
+      "sha256": "18c9c5647fe12c8b23e789b19c2654c7bf612b13503bb6985558a6326da98774"
+    },
+    {
+      "file": "wx_320x568_drawer_shore.png",
+      "bytes": 235949,
+      "width": 342,
+      "height": 610,
+      "sha256": "f138571d4b06aa4b9f7102361c6179e442a0b6a64fd63b193354b58f51246457"
+    },
+    {
+      "file": "wx_320x568_gear.png",
+      "bytes": 134885,
+      "width": 342,
+      "height": 610,
+      "sha256": "a56aa4d6606a81801f0a17d9e29860d841334200d1310eb60b8f126d7684d431"
+    },
+    {
+      "file": "wx_320x568_home.png",
+      "bytes": 342208,
+      "width": 342,
+      "height": 610,
+      "sha256": "efd623c5c1c855b835e855c4bf0ce1b52e3e5eb0cd57b6c0b1c1764b92b59bae"
+    },
+    {
+      "file": "wx_320x568_worldmap.png",
+      "bytes": 417961,
+      "width": 342,
+      "height": 610,
+      "sha256": "83be078668a1b77ea6217d5f4e3ddbde5dc480e51e4d49233fdd3ad929104e63"
+    },
+    {
+      "file": "wx_360x640_delete_cancel_modal.png",
+      "bytes": 116057,
+      "width": 388,
+      "height": 691,
+      "sha256": "1ef24b0864d440fee7b239ff882898e0be1859d66771ede14d346ab1719e3f36"
+    },
+    {
+      "file": "wx_360x640_drawer.png",
+      "bytes": 287908,
+      "width": 388,
+      "height": 691,
+      "sha256": "8c5825c0d301c373f204d9bafb54c32fde70b5dbda7e57071cdaba4ba3e62d0a"
+    },
+    {
+      "file": "wx_360x640_home.png",
+      "bytes": 424641,
+      "width": 388,
+      "height": 691,
+      "sha256": "b2871032212e93bd8f886a7c2cb77d97b34d682d0b87581c0768671c0b795118"
+    },
+    {
+      "file": "wx_360x640_worldmap.png",
+      "bytes": 527630,
+      "width": 388,
+      "height": 691,
+      "sha256": "0ce8dc15469b3ed8e78ddee8660604986718660905d9fdf48e85619a26dd10bb"
+    },
+    {
+      "file": "wx_390x844_collection.png",
+      "bytes": 74293,
+      "width": 366,
+      "height": 794,
+      "sha256": "630f41e6e05f5052a677c93372361894a3888838fdbdeb4602ecab0ecf8136b0"
+    },
+    {
+      "file": "wx_390x844_confirm_dialog.png",
+      "bytes": 104302,
+      "width": 366,
+      "height": 794,
+      "sha256": "9eba9059eae3dde878b324969169c9774ebb147c67b50d3eb2f21e4597db4f9a"
+    },
+    {
+      "file": "wx_390x844_drawer.png",
+      "bytes": 333085,
+      "width": 366,
+      "height": 794,
+      "sha256": "cd07d6f01d41f580bebeee9a97826fb61d1419a2627d1313493fc830775e6814"
+    },
+    {
+      "file": "wx_390x844_drawer_deep.png",
+      "bytes": 334629,
+      "width": 366,
+      "height": 794,
+      "sha256": "ee5ee54ca61c3aba453f3c01889653856a68dd9b94383a67ff4b57c6cac4ddf7"
+    },
+    {
+      "file": "wx_390x844_drawer_river.png",
+      "bytes": 332417,
+      "width": 366,
+      "height": 794,
+      "sha256": "ab5665c0eaef32b43310aaa8742d78fe24900e1f47b9ae9095dcee67a5daf31b"
+    },
+    {
+      "file": "wx_390x844_drawer_river_eligible.png",
+      "bytes": 335454,
+      "width": 366,
+      "height": 794,
+      "sha256": "4d205186b4bf108687bae64efd97ddbfcf93dd6a6afe1e6b70bdce179972a8af"
+    },
+    {
+      "file": "wx_390x844_drawer_scrolled.png",
+      "bytes": 318063,
+      "width": 366,
+      "height": 794,
+      "sha256": "2b24aa53e6f1319fb5db4a11eb69591667e2ee4552160dad3d1c3ff8840ca437"
+    },
+    {
+      "file": "wx_390x844_gear.png",
+      "bytes": 141193,
+      "width": 366,
+      "height": 794,
+      "sha256": "26ca66b265b47b5628d581bc5def42b20c05812d2a82b377c3a02cb4aeaa3fe2"
+    },
+    {
+      "file": "wx_390x844_home.png",
+      "bytes": 422596,
+      "width": 366,
+      "height": 794,
+      "sha256": "d4c3ce66494f06c3928ab8ba34678565abb69396b49397140cbccefa39c91ff4"
+    },
+    {
+      "file": "wx_390x844_shop.png",
+      "bytes": 131815,
+      "width": 366,
+      "height": 794,
+      "sha256": "f16f2bdd5d25034a2f581aec077b231718ec34d003ce8ac3785e3c58a5b28b86"
+    },
+    {
+      "file": "wx_390x844_unlock_confirm.png",
+      "bytes": 173248,
+      "width": 366,
+      "height": 794,
+      "sha256": "ccad1ee6effe0c5b1e86f00ce35fbbc2a7791efa3cfb9da954511c298f4da9b0"
+    },
+    {
+      "file": "wx_390x844_warehouse.png",
+      "bytes": 103619,
+      "width": 366,
+      "height": 794,
+      "sha256": "b540cc6f5942fab0a46b1aec679a803623abef09f7664039a21fa9ba550c1441"
+    },
+    {
+      "file": "wx_390x844_worldmap.png",
+      "bytes": 532672,
+      "width": 366,
+      "height": 794,
+      "sha256": "e41a7b3643c9cff64f173bfee4271b983501be14a8b6d45da760175865d44278"
+    },
+    {
+      "file": "wx_390x844_worldmap_lv5.png",
+      "bytes": 533041,
+      "width": 366,
+      "height": 794,
+      "sha256": "678d1c5224c6d24d87363a899ace747b138c2358f1b546e079a597f246552418"
+    },
+    {
+      "file": "wx_390x844_worldmap_unlocked.png",
+      "bytes": 532500,
+      "width": 366,
+      "height": 794,
+      "sha256": "09cbe48394773afcd5532cedb1be01cf700921d30ccd9460569c1156f8280614"
+    },
+    {
+      "file": "wx_430x900_drawer.png",
+      "bytes": 351925,
+      "width": 382,
+      "height": 799,
+      "sha256": "86b84596d2b89cbf0071debadc6333da5a5191b3ebb78becc6a3ded8d349781c"
+    },
+    {
+      "file": "wx_430x900_gear.png",
+      "bytes": 156480,
+      "width": 382,
+      "height": 799,
+      "sha256": "7e583cc97adcb68deeb4c24ec0935221543319709c4fa689137ed1396781bb0c"
+    },
+    {
+      "file": "wx_430x900_home.png",
+      "bytes": 453777,
+      "width": 382,
+      "height": 799,
+      "sha256": "2ecf6a7a9c5884962728c3df6da4c554d04681f86ddea9df3a82fc32b3281cd4"
+    },
+    {
+      "file": "wx_430x900_reports.png",
+      "bytes": 132200,
+      "width": 382,
+      "height": 799,
+      "sha256": "ab6a6c2887bd9e7ec4896dca222578a07e0606fee5e0688d0b8bcf3dac325ba4"
+    },
+    {
+      "file": "wx_430x900_worldmap.png",
+      "bytes": 573106,
+      "width": 382,
+      "height": 799,
+      "sha256": "ce64f8f81a7da18e8f8db79973694d800c7bd61776e29c6c88393ef51dcb0444"
+    }
+  ],
+  "overall": "PASS"
+}
