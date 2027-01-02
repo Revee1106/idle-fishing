@@ -1,0 +1,192 @@
+{
+  "schema": "b5-b-r1-auth06-site-and-budget-audit-v1",
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "authorizationRef": "B5-B-R1-AUTH-06 (5439b35bac6b3bb936fd4014a78c4fd2d238a600)",
+  "originalArtifactsSha256": {
+    "01-pre-auth06-audit.json": "74b8b3d05562ff258b1b3d30e3ecf58f45e5aee397e66e8fa4ea73d138bc0772",
+    "02-prior-evidence-and-budget-audit.json": "fc3558c316f32a2bf59fd08d69be7ed24be28c5572f3084d52fa263421320711",
+    "06-post-auth06-audit.json": "9d84967a715f5a0d77bceb80541311c572597e3ed8443856d070f562ee72f50c"
+  },
+  "redactionDiff": [
+    "Omitted raw project.private.config.json values, raw debug.log lines, local absolute paths, and real AppID values",
+    "Preserved exact SHA-256 digests, file counts, timestamps, and code/asset 0/0/0 diff proofs"
+  ],
+  "preAuth06": {
+    "overall": "PASS",
+    "sourceBundle": {
+      "fileCount": 598,
+      "totalBytes": 7084268,
+      "bundleDigestSha256": "82efce0ee4829c944d959f7265e2b7616779de5a1a0c7594e5db50ae27cfb0ea",
+      "appidIsTourist": true,
+      "matchedVsT1": 598
+    },
+    "workSnapshot": {
+      "fileCount": 600,
+      "totalBytes": 11965715,
+      "bundleDigestSha256": "a645a82d31cabbe2dc4fc816b7755682fbc3fe27929ecd6e34f6f7b28d465678",
+      "codeAndAssetFileCount": 597,
+      "manifestFile": "pre-auth06-work-manifest.json",
+      "manifestSha256": "48e4e7ccd090a4cc6dfe31d9043794e98381609906f29bc1d12a15a0551a61ab"
+    },
+    "vsT3Post": {
+      "matched": 600,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      }
+    },
+    "debugLog": {
+      "bytes": 4879952,
+      "sha256": "19bac008c7cc5e1c408a91b1db3f12670f91e57a41b13ccd7c7b5db02fe0aec4",
+      "nonEmptyLines": 27727,
+      "firstTimestampToken": "0102/193310.245",
+      "lastTimestampToken": "0102/213052.951",
+      "levelCounts": {
+        "INFO": 0,
+        "WARNING": 27727,
+        "ERROR": 0,
+        "VERBOSE": 0,
+        "DEBUG": 0,
+        "FATAL": 0,
+        "OTHER": 0
+      },
+      "gameErrorPatternLines": 0,
+      "wxIdHits": 0
+    }
+  },
+  "postAuth06": {
+    "overall": "PASS",
+    "sourceBundle": {
+      "fileCount": 598,
+      "totalBytes": 7084268,
+      "bundleDigestSha256": "82efce0ee4829c944d959f7265e2b7616779de5a1a0c7594e5db50ae27cfb0ea",
+      "appidIsTourist": true,
+      "matchedVsT1": 598
+    },
+    "workSnapshot": {
+      "fileCount": 600,
+      "totalBytes": 11965715,
+      "bundleDigestSha256": "a645a82d31cabbe2dc4fc816b7755682fbc3fe27929ecd6e34f6f7b28d465678",
+      "codeAndAssetFileCount": 597,
+      "manifestFile": "post-auth06-work-manifest.json",
+      "manifestSha256": "64f8f20cd61b08ea564eb762a251060431e0d786fe2c559e26e526964b499644"
+    },
+    "vsT3Post": {
+      "matched": 600,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      }
+    },
+    "vsPreAuth06": {
+      "matched": 600,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "debugLogChangedSincePreAuth06": false,
+      "projectConfigChangedSincePreAuth06": false,
+      "projectPrivateConfigChangedSincePreAuth06": false
+    },
+    "projectConfigByteIdenticalToT3Post": true,
+    "projectPrivateConfigByteIdenticalToT3Post": true,
+    "debugLogByteIdenticalToT3Post": true
+  },
+  "cumulativeWeChatBudgetAccounting": {
+    "cumulativeActiveCapMinutes": 90,
+    "independentFormalProbes": 0,
+    "segments": [
+      {
+        "phase": "AUTH-04 (T1 -> pre-config -> AppID -> T2)",
+        "scriptWindowUtc": "2027-01-02T11:30:29.696Z -> 2027-01-02T11:31:07.836Z",
+        "scriptWallSpanSeconds": 38.1,
+        "note": "Includes ~8.4s script compute; any uninstrumented manual prep before/between scripts is UNKNOWN and NOT treated as zero."
+      },
+      {
+        "phase": "AUTH-05 SITE_CHECK",
+        "windowUtc": "2027-01-02T13:29:34.981Z -> 2027-01-02T13:29:37.449Z",
+        "elapsedMinutes": 0.04
+      },
+      {
+        "phase": "AUTH-05 Owner wait to open DevTools window (EXCLUDED)",
+        "windowUtc": "2027-01-02T13:29:46.019Z -> 2027-01-02T13:31:12Z",
+        "elapsedSecondsApprox": 86,
+        "excludedFromActiveBudget": true
+      },
+      {
+        "phase": "AUTH-05 Post-open prep before T3",
+        "windowUtc": "2027-01-02T13:31:12Z -> 2027-01-02T13:34:27.624Z",
+        "elapsedMinutesApprox": 3.26
+      },
+      {
+        "phase": "AUTH-05 T3 -> Simulator acceptance -> T3-POST",
+        "windowUtc": "2027-01-02T13:34:27.624Z -> 2027-01-02T13:56:49.834Z",
+        "elapsedMinutesApprox": 22.37
+      },
+      {
+        "phase": "AUTH-05 Post-T3-POST staging & summary",
+        "windowUtc": "2027-01-02T13:56:49.834Z -> 2027-01-02T13:58:09.100Z",
+        "elapsedMinutesApprox": 1.32
+      },
+      {
+        "phase": "AUTH-06 Active supplement (PRE-AUTH06 -> 4-preset touch -> G_ops key ops -> POST-AUTH06)",
+        "windowUtc": "2027-01-02T14:32:25.640Z -> 2027-01-02T15:11:32.093Z",
+        "elapsedMinutes": 39.11
+      }
+    ],
+    "summedMeasuredActiveMinutesApprox": 66.74,
+    "ownerWaitExcludedSecondsApprox": 86,
+    "note": "Correction: AUTH-05 report cited 22.4 min (only T3->T3-POST). Total measured active span across AUTH-04 scripts + AUTH-05 prep/T3->POST/staging + AUTH-06 active supplement is ~66.7 min (< 90 min cap), excluding uninstrumented AUTH-04 manual prep (UNKNOWN)."
+  },
+  "technicalIncidentsRecorded": [
+    "WeChat DevTools 2.02.2612242 displayed transient \"模拟器长时间没有响应\" popup during 320x568->360x640 preset switch; dismissed 关闭 and Ctrl+R reloaded cleanly (zero game errors).",
+    "Auto sim_box detector clipped 11 px off left edge on 360x640 (foliage) and 5 px off bezel on 390x844; replaced with pixel-verified KNOWN_SIM_BOX + aspect-ratio invariant and re-ran both presets to 23/23 PASS.",
+    "Initial multi-line Console paste occasionally raced clipboard overwrite; upgraded to embedded-nonce single-line read-only Console evaluation with Ctrl+L prompt stabilization.",
+    "Live DevTools status bar at end of AUTH-06 showed 0 errors / 0 warnings; note Console output had been cleared by Ctrl+L during probes so live badge reflects end-of-session state only."
+  ],
+  "priorEvidenceDebugLogCoverage": {
+    "t3StartedAtUtc": "2027-01-02T13:34:27.624Z",
+    "t3PostFinishedAtUtc": "2027-01-02T13:56:49.834Z",
+    "t3DebugLog": {
+      "bytes": 4879952,
+      "sha256": "19bac008c7cc5e1c408a91b1db3f12670f91e57a41b13ccd7c7b5db02fe0aec4",
+      "first": "0102/193310.245",
+      "last": "0102/213052.951",
+      "nonEmpty": 27727,
+      "levels": {
+        "INFO": 0,
+        "WARNING": 27727,
+        "ERROR": 0,
+        "VERBOSE": 0,
+        "DEBUG": 0,
+        "FATAL": 0,
+        "OTHER": 0
+      }
+    },
+    "t3PostDebugLog": {
+      "bytes": 4879952,
+      "sha256": "19bac008c7cc5e1c408a91b1db3f12670f91e57a41b13ccd7c7b5db02fe0aec4",
+      "first": "0102/193310.245",
+      "last": "0102/213052.951",
+      "nonEmpty": 27727,
+      "levels": {
+        "INFO": 0,
+        "WARNING": 27727,
+        "ERROR": 0,
+        "VERBOSE": 0,
+        "DEBUG": 0,
+        "FATAL": 0,
+        "OTHER": 0
+      }
+    },
+    "note": "Last debug.log entry (0102/213052.951 +08:00 = 13:30:52.951Z) precedes T3 start (13:34:27.624Z); 27,727/27,727 lines are identical Chromium asar WARNING template, zero MiniGame JS console lines."
+  }
+}

@@ -1,0 +1,4983 @@
+{
+  "schema": "b5-b-r1-auth06-4preset-dual-entry-touch-v1",
+  "generatedAtUtc": "2027-01-02T14:59:13.407Z",
+  "note": "Each preset entry records its own sessionId, storageDomain, and persistenceIdentity. Live resize without reload occurred only where identical sessionId appears (none across reloads). Exact 390x840 preset is absent from DevTools; iPhone 12/13 (Pro) 390x844 DPR 3 is used as nearest approximation.",
+  "presets": {
+    "320x568": {
+      "schema": "b5-b-r1-auth06-preset-touch-v1",
+      "preset": "320x568",
+      "startedAtUtc": "2027-01-02T14:36:52Z",
+      "session": {
+        "sessionId": "97b977a5-b0a8-4afe-b94a-82d4a5bc26a5",
+        "storageDomain": "wxv1dev.97b977a5-b0a8-4afe-b94a-82d4a5bc26a5",
+        "entropySource": "math.random.fallback",
+        "runtimeHost": "WECHAT_DEVTOOLS"
+      },
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "10d15f95-2124-4747-b397-3224bbc8ef53"
+      },
+      "viewportMetrics": {
+        "logicalViewport": {
+          "width": 320,
+          "height": 568,
+          "ratio": 0.5634
+        },
+        "dpr": 2,
+        "renderPixels": {
+          "width": 640,
+          "height": 1136
+        },
+        "canvasPx": {
+          "width": 640,
+          "height": 1136
+        },
+        "ccFrameSize": {
+          "w": 320,
+          "h": 568
+        },
+        "ccVisibleSize": {
+          "w": 720,
+          "h": 1278
+        },
+        "ccDesignRes": {
+          "w": 720,
+          "h": 1280
+        },
+        "simCropBoxWin": [
+          899,
+          91,
+          1241,
+          699
+        ],
+        "capturedSize": {
+          "width": 342,
+          "height": 608
+        },
+        "statusBarHeight": 20,
+        "safeAreaSource": "wx.getWindowInfo().safeArea + cc.sys.getSafeAreaRect()",
+        "safeArea": {
+          "top": 20,
+          "left": 0,
+          "right": 320,
+          "bottom": 568,
+          "width": 320,
+          "height": 548
+        },
+        "ccSysSafeAreaRect": {
+          "x": 0,
+          "y": 45,
+          "w": 720,
+          "h": 1188
+        },
+        "capsuleSource": "wx.getMenuButtonBoundingClientRect()",
+        "capsule": {
+          "width": 88,
+          "height": 32,
+          "left": 222,
+          "top": 10,
+          "right": 310,
+          "bottom": 42
+        },
+        "gestureBottomInsetLogicalPx": 0,
+        "deviceInfo": {
+          "brand": "devtools",
+          "model": "320x568",
+          "platform": "devtools",
+          "system": "Android 5.0"
+        },
+        "layout": {
+          "visibleWidth": 320,
+          "visibleHeight": 568,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.444,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 721,
+            "height": 1279
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "responsiveMetrics": {
+          "designWidth": 720,
+          "designHeight": 1280,
+          "visibleWidth": 320,
+          "visibleHeight": 568,
+          "compactMode": true,
+          "ultraCompactMode": true,
+          "topInsetDesignPx": 0,
+          "bottomInsetDesignPx": 0,
+          "capsulePresent": true,
+          "capsuleSafeBottomDesignY": 533,
+          "capsuleSafeRightDesignPx": 235,
+          "headerHeight": 104,
+          "utilityButtonsTopY": 522,
+          "bottomNavHeight": 104,
+          "panelHostY": 50,
+          "panelHostHeight": 1172,
+          "minReadableFontSize": 22,
+          "overlapFree": true
+        }
+      },
+      "homeChecks": [
+        {
+          "label": "home_signpost_center",
+          "tapWin": {
+            "x": 991,
+            "y": 166
+          },
+          "tapLogical": {
+            "x": 86.08,
+            "y": 70.07
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798900618393,
+            "route": "home",
+            "revision": "2935",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900622151,
+            "route": "worldmap",
+            "revision": "2950",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_center_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900627004,
+            "route": "worldmap",
+            "revision": "2969",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900630531,
+            "route": "home",
+            "revision": "2984",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge",
+          "tapWin": {
+            "x": 915,
+            "y": 166
+          },
+          "tapLogical": {
+            "x": 14.97,
+            "y": 70.07
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798900632927,
+            "route": "home",
+            "revision": "2993",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900636662,
+            "route": "worldmap",
+            "revision": "3008",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900641519,
+            "route": "worldmap",
+            "revision": "3027",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900645040,
+            "route": "home",
+            "revision": "3042",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge",
+          "tapWin": {
+            "x": 1068,
+            "y": 166
+          },
+          "tapLogical": {
+            "x": 158.13,
+            "y": 70.07
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798900647437,
+            "route": "home",
+            "revision": "3051",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900651162,
+            "route": "worldmap",
+            "revision": "3066",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900656023,
+            "route": "worldmap",
+            "revision": "3085",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900659539,
+            "route": "home",
+            "revision": "3100",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band",
+          "tapWin": {
+            "x": 991,
+            "y": 184
+          },
+          "tapLogical": {
+            "x": 86.08,
+            "y": 86.88
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798900661965,
+            "route": "home",
+            "revision": "3109",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900665692,
+            "route": "worldmap",
+            "revision": "3124",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900670498,
+            "route": "worldmap",
+            "revision": "3143",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900674016,
+            "route": "home",
+            "revision": "3158",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_sky_gap_pill_to_signpost",
+          "tapWin": {
+            "x": 991,
+            "y": 144
+          },
+          "tapLogical": {
+            "x": 86.08,
+            "y": 49.51
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900676424,
+            "route": "home",
+            "revision": "3167",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900680146,
+            "route": "home",
+            "revision": "3182",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_narrow_seam_below_lv",
+          "tapWin": {
+            "x": 932,
+            "y": 144
+          },
+          "tapLogical": {
+            "x": 30.88,
+            "y": 49.51
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900682572,
+            "route": "home",
+            "revision": "3192",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900686310,
+            "route": "home",
+            "revision": "3207",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_adjacent_header_pill",
+          "tapWin": {
+            "x": 984,
+            "y": 121
+          },
+          "tapLogical": {
+            "x": 79.53,
+            "y": 28.03
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900688730,
+            "route": "home",
+            "revision": "3216",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900692476,
+            "route": "stats",
+            "revision": "3231",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "gearChecks": [
+        {
+          "label": "gear_entry_center",
+          "tapWin": {
+            "x": 1093,
+            "y": 234
+          },
+          "tapLogical": {
+            "x": 181.52,
+            "y": 133.59
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798900698785,
+            "route": "gear",
+            "revision": "3257",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900702512,
+            "route": "worldmap",
+            "revision": "3271",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_center_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900707332,
+            "route": "worldmap",
+            "revision": "3291",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900710854,
+            "route": "gear",
+            "revision": "3305",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge",
+          "tapWin": {
+            "x": 1061,
+            "y": 234
+          },
+          "tapLogical": {
+            "x": 151.58,
+            "y": 133.59
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798900713605,
+            "route": "gear",
+            "revision": "3316",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900717287,
+            "route": "worldmap",
+            "revision": "3331",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900722155,
+            "route": "worldmap",
+            "revision": "3350",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900725723,
+            "route": "gear",
+            "revision": "3364",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge",
+          "tapWin": {
+            "x": 1124,
+            "y": 234
+          },
+          "tapLogical": {
+            "x": 210.53,
+            "y": 133.59
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798900728134,
+            "route": "gear",
+            "revision": "3374",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900731897,
+            "route": "worldmap",
+            "revision": "3389",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900736817,
+            "route": "worldmap",
+            "revision": "3409",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900740331,
+            "route": "gear",
+            "revision": "3423",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band",
+          "tapWin": {
+            "x": 1093,
+            "y": 215
+          },
+          "tapLogical": {
+            "x": 181.52,
+            "y": 115.84
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798900742736,
+            "route": "gear",
+            "revision": "3432",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900746470,
+            "route": "worldmap",
+            "revision": "3447",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900751291,
+            "route": "worldmap",
+            "revision": "3467",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900754793,
+            "route": "gear",
+            "revision": "3481",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band",
+          "tapWin": {
+            "x": 1093,
+            "y": 247
+          },
+          "tapLogical": {
+            "x": 181.52,
+            "y": 145.74
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798900757217,
+            "route": "gear",
+            "revision": "3490",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900760946,
+            "route": "worldmap",
+            "revision": "3505",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band_back",
+          "tapWin": {
+            "x": 961,
+            "y": 163
+          },
+          "tapLogical": {
+            "x": 58.01,
+            "y": 67.26
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900765787,
+            "route": "worldmap",
+            "revision": "3525",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900769319,
+            "route": "gear",
+            "revision": "3539",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_outside_left_gap",
+          "tapWin": {
+            "x": 1052,
+            "y": 234
+          },
+          "tapLogical": {
+            "x": 143.16,
+            "y": 133.59
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900771732,
+            "route": "gear",
+            "revision": "3548",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900775466,
+            "route": "gear",
+            "revision": "3563",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_adjacent_subtab_stats",
+          "tapWin": {
+            "x": 1152,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 236.73,
+            "y": 92.49
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798900777918,
+            "route": "gear",
+            "revision": "3573",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798900781709,
+            "route": "stats",
+            "revision": "3588",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "wx_auth06_320x568_home.png",
+          "bytes": 343069,
+          "sha256": "b284f8e15dc528b9c89d128b7de21b1350d894b9f098bf3fb3b871b76b97cfe3",
+          "w": 342,
+          "h": 608
+        },
+        {
+          "file": "wx_auth06_320x568_gear_before_return.png",
+          "bytes": 134722,
+          "sha256": "1087695dcca8e187255e94c9f820d92568b3e0c43a359ff2d978982334928763",
+          "w": 342,
+          "h": 608
+        },
+        {
+          "file": "wx_auth06_320x568_gear_after_return.png",
+          "bytes": 134722,
+          "sha256": "1087695dcca8e187255e94c9f820d92568b3e0c43a359ff2d978982334928763",
+          "w": 342,
+          "h": 608
+        }
+      ],
+      "homeHitboxes": {
+        "BtnLocationSignpost": {
+          "designPx": {
+            "w": 336,
+            "h": 90
+          },
+          "worldBox": {
+            "x": 26.53,
+            "y": 1075.3,
+            "w": 335.46,
+            "h": 89.86
+          },
+          "win": {
+            "left": 911.6,
+            "right": 1070.95,
+            "top": 144.68,
+            "bottom": 187.43,
+            "cx": 991.27,
+            "cy": 166.06,
+            "w": 159.34,
+            "h": 42.75
+          }
+        },
+        "LocationSignpostBg": {
+          "designPx": {
+            "w": 336,
+            "h": 74
+          },
+          "worldBox": {
+            "x": 26.53,
+            "y": 1091.28,
+            "w": 335.46,
+            "h": 73.88
+          },
+          "win": {
+            "left": 911.6,
+            "right": 1070.95,
+            "top": 144.68,
+            "bottom": 179.83,
+            "cx": 991.27,
+            "cy": 162.26,
+            "w": 159.34,
+            "h": 35.15
+          }
+        },
+        "HeaderPlayerPill": {
+          "designPx": {
+            "w": 228,
+            "h": 64
+          },
+          "worldBox": {
+            "x": 24.54,
+            "y": 1168.15,
+            "w": 247.6,
+            "h": 91.85
+          },
+          "win": {
+            "left": 910.66,
+            "right": 1028.27,
+            "top": 99.56,
+            "bottom": 143.26,
+            "cx": 969.46,
+            "cy": 121.41,
+            "w": 117.61,
+            "h": 43.7
+          }
+        },
+        "HeaderLvCircle": {
+          "designPx": {
+            "w": 92,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 24.54,
+            "y": 1168.15,
+            "w": 91.85,
+            "h": 91.85
+          },
+          "win": {
+            "left": 910.66,
+            "right": 954.29,
+            "top": 99.56,
+            "bottom": 143.26,
+            "cx": 932.47,
+            "cy": 121.41,
+            "w": 43.63,
+            "h": 43.7
+          }
+        },
+        "clearSkyGapWinY": {
+          "upperBottom": 143.26,
+          "lowerTop": 144.68,
+          "gapWinPx": 1.42
+        },
+        "narrowSeamBelowLvWinY": {
+          "upperBottom": 143.26,
+          "lowerTop": 144.68,
+          "gapWinPx": 1.42
+        }
+      },
+      "gearHitboxes": {
+        "BtnCycleRegion": {
+          "designPx": {
+            "w": 146,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 335.04,
+            "y": 931.9,
+            "w": 145.77,
+            "h": 91.85
+          },
+          "win": {
+            "left": 1058.14,
+            "right": 1127.38,
+            "top": 211.96,
+            "bottom": 255.65,
+            "cx": 1092.76,
+            "cy": 233.81,
+            "w": 69.24,
+            "h": 43.7
+          }
+        },
+        "BtnCycleRegion_Bg": {
+          "designPx": {
+            "w": 140,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 338.04,
+            "y": 966.84,
+            "w": 139.78,
+            "h": 43.93
+          },
+          "win": {
+            "left": 1059.57,
+            "right": 1125.96,
+            "top": 218.13,
+            "bottom": 239.03,
+            "cx": 1092.77,
+            "cy": 228.58,
+            "w": 66.4,
+            "h": 20.9
+          }
+        },
+        "SubTabRightBtn": {
+          "designPx": {
+            "w": 332,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 365.99,
+            "y": 1047.72,
+            "w": 331.47,
+            "h": 43.93
+          },
+          "win": {
+            "left": 1072.85,
+            "right": 1230.29,
+            "top": 179.65,
+            "bottom": 200.55,
+            "cx": 1151.57,
+            "cy": 190.1,
+            "w": 157.45,
+            "h": 20.9
+          }
+        }
+      },
+      "gearReturnPairedCompare": {
+        "beforeFile": "wx_auth06_320x568_gear_before_return.png",
+        "beforeBytes": 134722,
+        "beforeSha256": "1087695dcca8e187255e94c9f820d92568b3e0c43a359ff2d978982334928763",
+        "afterFile": "wx_auth06_320x568_gear_after_return.png",
+        "afterBytes": 134722,
+        "afterSha256": "1087695dcca8e187255e94c9f820d92568b3e0c43a359ff2d978982334928763",
+        "byteIdentical": true
+      },
+      "finishedAtUtc": "2027-01-02T14:39:43Z",
+      "summary": {
+        "totalTaps": 23,
+        "passedTaps": 23,
+        "failedTaps": 0
+      },
+      "overall": "PASS"
+    },
+    "360x640": {
+      "schema": "b5-b-r1-auth06-preset-touch-v1",
+      "preset": "360x640",
+      "startedAtUtc": "2027-01-02T14:47:48Z",
+      "session": {
+        "sessionId": "79eae490-2917-4843-8461-4a0dcd23d9da",
+        "storageDomain": "wxv1dev.79eae490-2917-4843-8461-4a0dcd23d9da",
+        "entropySource": "math.random.fallback",
+        "runtimeHost": "WECHAT_DEVTOOLS"
+      },
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "c1467867-cc1d-4f3d-85c8-971b315f7b35"
+      },
+      "viewportMetrics": {
+        "logicalViewport": {
+          "width": 360,
+          "height": 640,
+          "ratio": 0.5625
+        },
+        "dpr": 2,
+        "renderPixels": {
+          "width": 720,
+          "height": 1280
+        },
+        "canvasPx": {
+          "width": 720,
+          "height": 1280
+        },
+        "ccFrameSize": {
+          "w": 360,
+          "h": 640
+        },
+        "ccVisibleSize": {
+          "w": 720,
+          "h": 1280
+        },
+        "ccDesignRes": {
+          "w": 720,
+          "h": 1280
+        },
+        "simCropBoxWin": [
+          854,
+          91,
+          1243,
+          782
+        ],
+        "capturedSize": {
+          "width": 389,
+          "height": 691
+        },
+        "statusBarHeight": 20,
+        "safeAreaSource": "wx.getWindowInfo().safeArea + cc.sys.getSafeAreaRect()",
+        "safeArea": {
+          "top": 20,
+          "left": 0,
+          "right": 360,
+          "bottom": 640,
+          "width": 360,
+          "height": 620
+        },
+        "ccSysSafeAreaRect": {
+          "x": 0,
+          "y": 40,
+          "w": 720,
+          "h": 1200
+        },
+        "capsuleSource": "wx.getMenuButtonBoundingClientRect()",
+        "capsule": {
+          "width": 88,
+          "height": 32,
+          "left": 262,
+          "top": 10,
+          "right": 350,
+          "bottom": 42
+        },
+        "gestureBottomInsetLogicalPx": 0,
+        "deviceInfo": {
+          "brand": "devtools",
+          "model": "360x640",
+          "platform": "devtools",
+          "system": "Android 5.0"
+        },
+        "layout": {
+          "visibleWidth": 360,
+          "visibleHeight": 640,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.5,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1280
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "responsiveMetrics": {
+          "designWidth": 720,
+          "designHeight": 1280,
+          "visibleWidth": 360,
+          "visibleHeight": 640,
+          "compactMode": true,
+          "ultraCompactMode": false,
+          "topInsetDesignPx": 0,
+          "bottomInsetDesignPx": 0,
+          "capsulePresent": true,
+          "capsuleSafeBottomDesignY": 544,
+          "capsuleSafeRightDesignPx": 210,
+          "headerHeight": 104,
+          "utilityButtonsTopY": 522,
+          "bottomNavHeight": 104,
+          "panelHostY": 50,
+          "panelHostHeight": 1172,
+          "minReadableFontSize": 21,
+          "overlapFree": true
+        }
+      },
+      "homeChecks": [
+        {
+          "label": "home_signpost_center",
+          "tapWin": {
+            "x": 959,
+            "y": 176
+          },
+          "tapLogical": {
+            "x": 97.17,
+            "y": 78.73
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901274664,
+            "route": "home",
+            "revision": "778",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901278305,
+            "route": "worldmap",
+            "revision": "792",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_center_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901280469,
+            "route": "worldmap",
+            "revision": "801",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901283946,
+            "route": "home",
+            "revision": "815",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge",
+          "tapWin": {
+            "x": 871,
+            "y": 176
+          },
+          "tapLogical": {
+            "x": 15.73,
+            "y": 78.73
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901286092,
+            "route": "home",
+            "revision": "824",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901289701,
+            "route": "worldmap",
+            "revision": "838",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901291873,
+            "route": "worldmap",
+            "revision": "847",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901295259,
+            "route": "home",
+            "revision": "860",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge",
+          "tapWin": {
+            "x": 1047,
+            "y": 176
+          },
+          "tapLogical": {
+            "x": 178.61,
+            "y": 78.73
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901297407,
+            "route": "home",
+            "revision": "869",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901301036,
+            "route": "worldmap",
+            "revision": "883",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901303179,
+            "route": "worldmap",
+            "revision": "892",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901306598,
+            "route": "home",
+            "revision": "906",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band",
+          "tapWin": {
+            "x": 959,
+            "y": 196
+          },
+          "tapLogical": {
+            "x": 97.17,
+            "y": 97.25
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901308768,
+            "route": "home",
+            "revision": "914",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901312416,
+            "route": "worldmap",
+            "revision": "929",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901314550,
+            "route": "worldmap",
+            "revision": "937",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901317976,
+            "route": "home",
+            "revision": "951",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_sky_gap_pill_to_signpost",
+          "tapWin": {
+            "x": 959,
+            "y": 151
+          },
+          "tapLogical": {
+            "x": 97.17,
+            "y": 55.57
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901320148,
+            "route": "home",
+            "revision": "960",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901323807,
+            "route": "home",
+            "revision": "974",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_narrow_seam_below_lv",
+          "tapWin": {
+            "x": 892,
+            "y": 151
+          },
+          "tapLogical": {
+            "x": 35.17,
+            "y": 55.57
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901325965,
+            "route": "home",
+            "revision": "983",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901329561,
+            "route": "home",
+            "revision": "997",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_adjacent_header_pill",
+          "tapWin": {
+            "x": 949,
+            "y": 126
+          },
+          "tapLogical": {
+            "x": 87.92,
+            "y": 32.42
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901331742,
+            "route": "home",
+            "revision": "1006",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901335426,
+            "route": "stats",
+            "revision": "1021",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "gearChecks": [
+        {
+          "label": "gear_entry_center",
+          "tapWin": {
+            "x": 1074,
+            "y": 248
+          },
+          "tapLogical": {
+            "x": 203.6,
+            "y": 145.41
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901341501,
+            "route": "gear",
+            "revision": "1045",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901345140,
+            "route": "worldmap",
+            "revision": "1060",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_center_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901347808,
+            "route": "worldmap",
+            "revision": "1071",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901351193,
+            "route": "gear",
+            "revision": "1084",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge",
+          "tapWin": {
+            "x": 1038,
+            "y": 248
+          },
+          "tapLogical": {
+            "x": 170.28,
+            "y": 145.41
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901353828,
+            "route": "gear",
+            "revision": "1095",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901357516,
+            "route": "worldmap",
+            "revision": "1109",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901359670,
+            "route": "worldmap",
+            "revision": "1118",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901363120,
+            "route": "gear",
+            "revision": "1132",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge",
+          "tapWin": {
+            "x": 1111,
+            "y": 248
+          },
+          "tapLogical": {
+            "x": 237.84,
+            "y": 145.41
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901365308,
+            "route": "gear",
+            "revision": "1140",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901368972,
+            "route": "worldmap",
+            "revision": "1155",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901371127,
+            "route": "worldmap",
+            "revision": "1164",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901374530,
+            "route": "gear",
+            "revision": "1177",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band",
+          "tapWin": {
+            "x": 1074,
+            "y": 226
+          },
+          "tapLogical": {
+            "x": 203.6,
+            "y": 125.04
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901376704,
+            "route": "gear",
+            "revision": "1186",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901380358,
+            "route": "worldmap",
+            "revision": "1201",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901382521,
+            "route": "worldmap",
+            "revision": "1209",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901385946,
+            "route": "gear",
+            "revision": "1223",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band",
+          "tapWin": {
+            "x": 1074,
+            "y": 263
+          },
+          "tapLogical": {
+            "x": 203.6,
+            "y": 159.31
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901388131,
+            "route": "gear",
+            "revision": "1232",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901391778,
+            "route": "worldmap",
+            "revision": "1246",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band_back",
+          "tapWin": {
+            "x": 925,
+            "y": 167
+          },
+          "tapLogical": {
+            "x": 65.71,
+            "y": 70.39
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901393922,
+            "route": "worldmap",
+            "revision": "1255",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901397385,
+            "route": "gear",
+            "revision": "1269",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_outside_left_gap",
+          "tapWin": {
+            "x": 1029,
+            "y": 248
+          },
+          "tapLogical": {
+            "x": 161.95,
+            "y": 145.41
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901399559,
+            "route": "gear",
+            "revision": "1277",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901403195,
+            "route": "gear",
+            "revision": "1292",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_adjacent_subtab_stats",
+          "tapWin": {
+            "x": 1141,
+            "y": 198
+          },
+          "tapLogical": {
+            "x": 265.6,
+            "y": 99.1
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901405316,
+            "route": "gear",
+            "revision": "1300",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901408953,
+            "route": "stats",
+            "revision": "1315",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "wx_auth06_360x640_home.png",
+          "bytes": 426129,
+          "sha256": "68b8b2050eb1f9b0ba5e135ea09c773a237dd486ed787269d4ad3f97ff8fce0e",
+          "w": 389,
+          "h": 691
+        },
+        {
+          "file": "wx_auth06_360x640_gear_before_return.png",
+          "bytes": 160585,
+          "sha256": "3e02f96cc8457f47957badc67fafd43c2a7a169e757329eddb32b5d8310f9a05",
+          "w": 389,
+          "h": 691
+        },
+        {
+          "file": "wx_360x640_gear.png",
+          "bytes": 160585,
+          "sha256": "3e02f96cc8457f47957badc67fafd43c2a7a169e757329eddb32b5d8310f9a05",
+          "w": 389,
+          "h": 691
+        },
+        {
+          "file": "wx_360x640_worldmap_from_gear.png",
+          "bytes": 528899,
+          "sha256": "19a0bd17e830242c4603dd9325766b7a3a96d526dd51af108160992950eb17f9",
+          "w": 389,
+          "h": 691
+        },
+        {
+          "file": "wx_auth06_360x640_gear_after_return.png",
+          "bytes": 160585,
+          "sha256": "3e02f96cc8457f47957badc67fafd43c2a7a169e757329eddb32b5d8310f9a05",
+          "w": 389,
+          "h": 691
+        }
+      ],
+      "homeHitboxes": {
+        "BtnLocationSignpost": {
+          "designPx": {
+            "w": 336,
+            "h": 90
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1077,
+            "w": 336,
+            "h": 90
+          },
+          "win": {
+            "left": 868.05,
+            "right": 1049.58,
+            "top": 152,
+            "bottom": 200.59,
+            "cx": 958.81,
+            "cy": 176.3,
+            "w": 181.53,
+            "h": 48.59
+          }
+        },
+        "LocationSignpostBg": {
+          "designPx": {
+            "w": 336,
+            "h": 74
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1093,
+            "w": 336,
+            "h": 74
+          },
+          "win": {
+            "left": 868.05,
+            "right": 1049.58,
+            "top": 152,
+            "bottom": 191.95,
+            "cx": 958.81,
+            "cy": 171.98,
+            "w": 181.53,
+            "h": 39.95
+          }
+        },
+        "HeaderPlayerPill": {
+          "designPx": {
+            "w": 228,
+            "h": 64
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1170,
+            "w": 248,
+            "h": 92
+          },
+          "win": {
+            "left": 866.97,
+            "right": 1000.96,
+            "top": 100.72,
+            "bottom": 150.38,
+            "cx": 933.96,
+            "cy": 125.55,
+            "w": 133.99,
+            "h": 49.67
+          }
+        },
+        "HeaderLvCircle": {
+          "designPx": {
+            "w": 92,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1170,
+            "w": 92,
+            "h": 92
+          },
+          "win": {
+            "left": 866.97,
+            "right": 916.67,
+            "top": 100.72,
+            "bottom": 150.38,
+            "cx": 891.82,
+            "cy": 125.55,
+            "w": 49.71,
+            "h": 49.67
+          }
+        },
+        "clearSkyGapWinY": {
+          "upperBottom": 150.38,
+          "lowerTop": 152,
+          "gapWinPx": 1.62
+        },
+        "narrowSeamBelowLvWinY": {
+          "upperBottom": 150.38,
+          "lowerTop": 152,
+          "gapWinPx": 1.62
+        }
+      },
+      "gearHitboxes": {
+        "BtnCycleRegion": {
+          "designPx": {
+            "w": 146,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 335,
+            "y": 944,
+            "w": 146,
+            "h": 92
+          },
+          "win": {
+            "left": 1034.99,
+            "right": 1113.87,
+            "top": 222.72,
+            "bottom": 272.39,
+            "cx": 1074.43,
+            "cy": 247.55,
+            "w": 78.88,
+            "h": 49.67
+          }
+        },
+        "BtnCycleRegion_Bg": {
+          "designPx": {
+            "w": 140,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 338,
+            "y": 979,
+            "w": 140,
+            "h": 44
+          },
+          "win": {
+            "left": 1036.61,
+            "right": 1112.25,
+            "top": 229.74,
+            "bottom": 253.49,
+            "cx": 1074.43,
+            "cy": 241.62,
+            "w": 75.64,
+            "h": 23.75
+          }
+        },
+        "SubTabRightBtn": {
+          "designPx": {
+            "w": 332,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 366,
+            "y": 1060,
+            "w": 332,
+            "h": 44
+          },
+          "win": {
+            "left": 1051.74,
+            "right": 1231.11,
+            "top": 186.01,
+            "bottom": 209.77,
+            "cx": 1141.43,
+            "cy": 197.89,
+            "w": 179.37,
+            "h": 23.75
+          }
+        }
+      },
+      "gearReturnPairedCompare": {
+        "beforeFile": "wx_auth06_360x640_gear_before_return.png",
+        "beforeBytes": 160585,
+        "beforeSha256": "3e02f96cc8457f47957badc67fafd43c2a7a169e757329eddb32b5d8310f9a05",
+        "afterFile": "wx_auth06_360x640_gear_after_return.png",
+        "afterBytes": 160585,
+        "afterSha256": "3e02f96cc8457f47957badc67fafd43c2a7a169e757329eddb32b5d8310f9a05",
+        "byteIdentical": true
+      },
+      "finishedAtUtc": "2027-01-02T14:50:10Z",
+      "summary": {
+        "totalTaps": 23,
+        "passedTaps": 23,
+        "failedTaps": 0
+      },
+      "overall": "PASS"
+    },
+    "430x900": {
+      "schema": "b5-b-r1-auth06-preset-touch-v1",
+      "preset": "430x900",
+      "startedAtUtc": "2027-01-02T14:50:44Z",
+      "session": {
+        "sessionId": "016df495-8bb1-44ca-9a9c-0b144a55de8e",
+        "storageDomain": "wxv1dev.016df495-8bb1-44ca-9a9c-0b144a55de8e",
+        "entropySource": "math.random.fallback",
+        "runtimeHost": "WECHAT_DEVTOOLS"
+      },
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "d0f17f3d-fe48-4a75-b30d-bd2b6b6a1e32"
+      },
+      "viewportMetrics": {
+        "logicalViewport": {
+          "width": 430,
+          "height": 900,
+          "ratio": 0.4778
+        },
+        "dpr": 2,
+        "renderPixels": {
+          "width": 860,
+          "height": 1800
+        },
+        "canvasPx": {
+          "width": 860,
+          "height": 1800
+        },
+        "ccFrameSize": {
+          "w": 430,
+          "h": 900
+        },
+        "ccVisibleSize": {
+          "w": 720,
+          "h": 1506.98
+        },
+        "ccDesignRes": {
+          "w": 720,
+          "h": 1280
+        },
+        "simCropBoxWin": [
+          817,
+          91,
+          1199,
+          890
+        ],
+        "capturedSize": {
+          "width": 382,
+          "height": 799
+        },
+        "statusBarHeight": 20,
+        "safeAreaSource": "wx.getWindowInfo().safeArea + cc.sys.getSafeAreaRect()",
+        "safeArea": {
+          "top": 20,
+          "left": 0,
+          "right": 430,
+          "bottom": 900,
+          "width": 430,
+          "height": 880
+        },
+        "ccSysSafeAreaRect": {
+          "x": 0,
+          "y": 33.49,
+          "w": 720,
+          "h": 1440
+        },
+        "capsuleSource": "wx.getMenuButtonBoundingClientRect()",
+        "capsule": {
+          "width": 88,
+          "height": 32,
+          "left": 332,
+          "top": 10,
+          "right": 420,
+          "bottom": 42
+        },
+        "gestureBottomInsetLogicalPx": 0,
+        "deviceInfo": {
+          "brand": "devtools",
+          "model": "430x900",
+          "platform": "devtools",
+          "system": "Android 5.0"
+        },
+        "layout": {
+          "visibleWidth": 430,
+          "visibleHeight": 900,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.597,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1508
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "responsiveMetrics": {
+          "designWidth": 720,
+          "designHeight": 1280,
+          "visibleWidth": 430,
+          "visibleHeight": 900,
+          "compactMode": false,
+          "ultraCompactMode": false,
+          "topInsetDesignPx": 0,
+          "bottomInsetDesignPx": 0,
+          "capsulePresent": true,
+          "capsuleSafeBottomDesignY": 558,
+          "capsuleSafeRightDesignPx": 178,
+          "headerHeight": 112,
+          "utilityButtonsTopY": 522,
+          "bottomNavHeight": 112,
+          "panelHostY": 54,
+          "panelHostHeight": 1164,
+          "minReadableFontSize": 20,
+          "overlapFree": true
+        }
+      },
+      "homeChecks": [
+        {
+          "label": "home_signpost_center",
+          "tapWin": {
+            "x": 920,
+            "y": 235
+          },
+          "tapLogical": {
+            "x": 115.94,
+            "y": 162.2
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901448607,
+            "route": "home",
+            "revision": "74",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901452280,
+            "route": "worldmap",
+            "revision": "89",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_center_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901454460,
+            "route": "worldmap",
+            "revision": "98",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901457915,
+            "route": "home",
+            "revision": "112",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge",
+          "tapWin": {
+            "x": 834,
+            "y": 235
+          },
+          "tapLogical": {
+            "x": 19.14,
+            "y": 162.2
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901460079,
+            "route": "home",
+            "revision": "120",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901463693,
+            "route": "worldmap",
+            "revision": "135",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901465889,
+            "route": "worldmap",
+            "revision": "144",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901469341,
+            "route": "home",
+            "revision": "157",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge",
+          "tapWin": {
+            "x": 1006,
+            "y": 235
+          },
+          "tapLogical": {
+            "x": 212.75,
+            "y": 162.2
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901471505,
+            "route": "home",
+            "revision": "166",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901475155,
+            "route": "worldmap",
+            "revision": "181",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901477357,
+            "route": "worldmap",
+            "revision": "189",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901480786,
+            "route": "home",
+            "revision": "203",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band",
+          "tapWin": {
+            "x": 920,
+            "y": 255
+          },
+          "tapLogical": {
+            "x": 115.94,
+            "y": 184.73
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901482989,
+            "route": "home",
+            "revision": "212",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901486665,
+            "route": "worldmap",
+            "revision": "227",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901488847,
+            "route": "worldmap",
+            "revision": "235",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901492297,
+            "route": "home",
+            "revision": "249",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_sky_gap_pill_to_signpost",
+          "tapWin": {
+            "x": 920,
+            "y": 210
+          },
+          "tapLogical": {
+            "x": 115.94,
+            "y": 134.04
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901494468,
+            "route": "home",
+            "revision": "258",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901498097,
+            "route": "home",
+            "revision": "272",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_narrow_seam_below_lv",
+          "tapWin": {
+            "x": 854,
+            "y": 210
+          },
+          "tapLogical": {
+            "x": 41.65,
+            "y": 134.04
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901500284,
+            "route": "home",
+            "revision": "281",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901503973,
+            "route": "home",
+            "revision": "296",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_adjacent_header_pill",
+          "tapWin": {
+            "x": 911,
+            "y": 185
+          },
+          "tapLogical": {
+            "x": 105.81,
+            "y": 105.88
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901506209,
+            "route": "home",
+            "revision": "305",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901509916,
+            "route": "stats",
+            "revision": "320",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "gearChecks": [
+        {
+          "label": "gear_entry_center",
+          "tapWin": {
+            "x": 1033,
+            "y": 238
+          },
+          "tapLogical": {
+            "x": 243.14,
+            "y": 165.58
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901516056,
+            "route": "gear",
+            "revision": "344",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901519727,
+            "route": "worldmap",
+            "revision": "359",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_center_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901521881,
+            "route": "worldmap",
+            "revision": "367",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901525383,
+            "route": "gear",
+            "revision": "381",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge",
+          "tapWin": {
+            "x": 998,
+            "y": 238
+          },
+          "tapLogical": {
+            "x": 203.74,
+            "y": 165.58
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901528016,
+            "route": "gear",
+            "revision": "392",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901531719,
+            "route": "worldmap",
+            "revision": "407",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901533901,
+            "route": "worldmap",
+            "revision": "416",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901537320,
+            "route": "gear",
+            "revision": "429",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge",
+          "tapWin": {
+            "x": 1069,
+            "y": 238
+          },
+          "tapLogical": {
+            "x": 283.66,
+            "y": 165.58
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901539479,
+            "route": "gear",
+            "revision": "438",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901543166,
+            "route": "worldmap",
+            "revision": "453",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901545365,
+            "route": "worldmap",
+            "revision": "461",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901548798,
+            "route": "gear",
+            "revision": "475",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band",
+          "tapWin": {
+            "x": 1033,
+            "y": 217
+          },
+          "tapLogical": {
+            "x": 243.14,
+            "y": 141.93
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901550950,
+            "route": "gear",
+            "revision": "484",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901554646,
+            "route": "worldmap",
+            "revision": "499",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901556825,
+            "route": "worldmap",
+            "revision": "507",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901560238,
+            "route": "gear",
+            "revision": "521",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band",
+          "tapWin": {
+            "x": 1033,
+            "y": 253
+          },
+          "tapLogical": {
+            "x": 243.14,
+            "y": 182.48
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901562414,
+            "route": "gear",
+            "revision": "530",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901566056,
+            "route": "worldmap",
+            "revision": "544",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band_back",
+          "tapWin": {
+            "x": 887,
+            "y": 158
+          },
+          "tapLogical": {
+            "x": 78.8,
+            "y": 75.47
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901568224,
+            "route": "worldmap",
+            "revision": "553",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901571647,
+            "route": "gear",
+            "revision": "567",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_outside_left_gap",
+          "tapWin": {
+            "x": 989,
+            "y": 238
+          },
+          "tapLogical": {
+            "x": 193.61,
+            "y": 165.58
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901573834,
+            "route": "gear",
+            "revision": "575",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901577486,
+            "route": "gear",
+            "revision": "590",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_adjacent_subtab_stats",
+          "tapWin": {
+            "x": 1099,
+            "y": 189
+          },
+          "tapLogical": {
+            "x": 317.43,
+            "y": 110.39
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901579650,
+            "route": "gear",
+            "revision": "599",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901583339,
+            "route": "stats",
+            "revision": "613",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "wx_auth06_430x900_home.png",
+          "bytes": 453844,
+          "sha256": "a0e6dd39e40052d611ed468af2317d7fb4a4f2c46499026d1ebd172bd33f5f59",
+          "w": 382,
+          "h": 799
+        },
+        {
+          "file": "wx_auth06_430x900_gear_before_return.png",
+          "bytes": 156480,
+          "sha256": "7e583cc97adcb68deeb4c24ec0935221543319709c4fa689137ed1396781bb0c",
+          "w": 382,
+          "h": 799
+        },
+        {
+          "file": "wx_auth06_430x900_gear_after_return.png",
+          "bytes": 156480,
+          "sha256": "7e583cc97adcb68deeb4c24ec0935221543319709c4fa689137ed1396781bb0c",
+          "w": 382,
+          "h": 799
+        }
+      ],
+      "homeHitboxes": {
+        "BtnLocationSignpost": {
+          "designPx": {
+            "w": 336,
+            "h": 90
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1190.49,
+            "w": 336,
+            "h": 90
+          },
+          "win": {
+            "left": 830.79,
+            "right": 1009.06,
+            "top": 211.08,
+            "bottom": 258.8,
+            "cx": 919.93,
+            "cy": 234.94,
+            "w": 178.27,
+            "h": 47.72
+          }
+        },
+        "LocationSignpostBg": {
+          "designPx": {
+            "w": 336,
+            "h": 74
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1206.49,
+            "w": 336,
+            "h": 74
+          },
+          "win": {
+            "left": 830.79,
+            "right": 1009.06,
+            "top": 211.08,
+            "bottom": 250.32,
+            "cx": 919.93,
+            "cy": 230.7,
+            "w": 178.27,
+            "h": 39.23
+          }
+        },
+        "HeaderPlayerPill": {
+          "designPx": {
+            "w": 228,
+            "h": 64
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1283.49,
+            "w": 248,
+            "h": 92
+          },
+          "win": {
+            "left": 829.73,
+            "right": 961.31,
+            "top": 160.72,
+            "bottom": 209.49,
+            "cx": 895.52,
+            "cy": 185.11,
+            "w": 131.58,
+            "h": 48.78
+          }
+        },
+        "HeaderLvCircle": {
+          "designPx": {
+            "w": 92,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1283.49,
+            "w": 92,
+            "h": 92
+          },
+          "win": {
+            "left": 829.73,
+            "right": 878.54,
+            "top": 160.72,
+            "bottom": 209.49,
+            "cx": 854.14,
+            "cy": 185.11,
+            "w": 48.81,
+            "h": 48.78
+          }
+        },
+        "clearSkyGapWinY": {
+          "upperBottom": 209.49,
+          "lowerTop": 211.08,
+          "gapWinPx": 1.59
+        },
+        "narrowSeamBelowLvWinY": {
+          "upperBottom": 209.49,
+          "lowerTop": 211.08,
+          "gapWinPx": 1.59
+        }
+      },
+      "gearHitboxes": {
+        "BtnCycleRegion": {
+          "designPx": {
+            "w": 146,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 335,
+            "y": 1184.65,
+            "w": 146,
+            "h": 92
+          },
+          "win": {
+            "left": 994.74,
+            "right": 1072.2,
+            "top": 213.12,
+            "bottom": 261.9,
+            "cx": 1033.47,
+            "cy": 237.51,
+            "w": 77.46,
+            "h": 48.78
+          }
+        },
+        "BtnCycleRegion_Bg": {
+          "designPx": {
+            "w": 140,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 338,
+            "y": 1219.65,
+            "w": 140,
+            "h": 44
+          },
+          "win": {
+            "left": 996.33,
+            "right": 1070.61,
+            "top": 220.01,
+            "bottom": 243.34,
+            "cx": 1033.47,
+            "cy": 231.68,
+            "w": 74.28,
+            "h": 23.33
+          }
+        },
+        "SubTabRightBtn": {
+          "designPx": {
+            "w": 332,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 366,
+            "y": 1300.65,
+            "w": 332,
+            "h": 44
+          },
+          "win": {
+            "left": 1011.18,
+            "right": 1187.33,
+            "top": 177.07,
+            "bottom": 200.4,
+            "cx": 1099.26,
+            "cy": 188.73,
+            "w": 176.14,
+            "h": 23.33
+          }
+        }
+      },
+      "gearReturnPairedCompare": {
+        "beforeFile": "wx_auth06_430x900_gear_before_return.png",
+        "beforeBytes": 156480,
+        "beforeSha256": "7e583cc97adcb68deeb4c24ec0935221543319709c4fa689137ed1396781bb0c",
+        "afterFile": "wx_auth06_430x900_gear_after_return.png",
+        "afterBytes": 156480,
+        "afterSha256": "7e583cc97adcb68deeb4c24ec0935221543319709c4fa689137ed1396781bb0c",
+        "byteIdentical": true
+      },
+      "finishedAtUtc": "2027-01-02T14:53:04Z",
+      "summary": {
+        "totalTaps": 23,
+        "passedTaps": 23,
+        "failedTaps": 0
+      },
+      "overall": "PASS"
+    },
+    "390x844": {
+      "schema": "b5-b-r1-auth06-preset-touch-v1",
+      "preset": "390x844",
+      "startedAtUtc": "2027-01-02T14:56:29Z",
+      "session": {
+        "sessionId": "86541deb-313f-4c88-9682-df721d39f5ac",
+        "storageDomain": "wxv1dev.86541deb-313f-4c88-9682-df721d39f5ac",
+        "entropySource": "math.random.fallback",
+        "runtimeHost": "WECHAT_DEVTOOLS"
+      },
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "dd91ee43-dbfa-4e37-a34e-12cc7bfe39f8"
+      },
+      "viewportMetrics": {
+        "logicalViewport": {
+          "width": 390,
+          "height": 844,
+          "ratio": 0.4621
+        },
+        "dpr": 3,
+        "renderPixels": {
+          "width": 1170,
+          "height": 2532
+        },
+        "canvasPx": {
+          "width": 1170,
+          "height": 2532
+        },
+        "ccFrameSize": {
+          "w": 390,
+          "h": 844
+        },
+        "ccVisibleSize": {
+          "w": 720,
+          "h": 1558.15
+        },
+        "ccDesignRes": {
+          "w": 720,
+          "h": 1280
+        },
+        "simCropBoxWin": [
+          853,
+          91,
+          1215,
+          876
+        ],
+        "capturedSize": {
+          "width": 362,
+          "height": 785
+        },
+        "statusBarHeight": 47,
+        "safeAreaSource": "wx.getWindowInfo().safeArea + cc.sys.getSafeAreaRect()",
+        "safeArea": {
+          "top": 47,
+          "left": 0,
+          "right": 390,
+          "bottom": 810,
+          "width": 390,
+          "height": 763
+        },
+        "ccSysSafeAreaRect": {
+          "x": 0,
+          "y": 86.77,
+          "w": 720,
+          "h": 1384.62
+        },
+        "capsuleSource": "wx.getMenuButtonBoundingClientRect()",
+        "capsule": {
+          "width": 88,
+          "height": 32,
+          "left": 292,
+          "top": 44,
+          "right": 380,
+          "bottom": 76
+        },
+        "gestureBottomInsetLogicalPx": 34,
+        "deviceInfo": {
+          "brand": "devtools",
+          "model": "iPhone 12/13 (Pro)",
+          "platform": "devtools",
+          "system": "iOS 10.0.1"
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "responsiveMetrics": {
+          "designWidth": 720,
+          "designHeight": 1280,
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "compactMode": false,
+          "ultraCompactMode": false,
+          "topInsetDesignPx": 0,
+          "bottomInsetDesignPx": 0,
+          "capsulePresent": true,
+          "capsuleSafeBottomDesignY": 488,
+          "capsuleSafeRightDesignPx": 195,
+          "headerHeight": 112,
+          "utilityButtonsTopY": 482,
+          "bottomNavHeight": 112,
+          "panelHostY": 54,
+          "panelHostHeight": 1164,
+          "minReadableFontSize": 20,
+          "overlapFree": true
+        }
+      },
+      "homeChecks": [
+        {
+          "label": "home_signpost_center",
+          "tapWin": {
+            "x": 951,
+            "y": 241
+          },
+          "tapLogical": {
+            "x": 105.58,
+            "y": 161.27
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901795885,
+            "route": "home",
+            "revision": "731",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901799566,
+            "route": "worldmap",
+            "revision": "746",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_center_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901801751,
+            "route": "worldmap",
+            "revision": "755",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901805230,
+            "route": "home",
+            "revision": "769",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge",
+          "tapWin": {
+            "x": 869,
+            "y": 241
+          },
+          "tapLogical": {
+            "x": 17.24,
+            "y": 161.27
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901807388,
+            "route": "home",
+            "revision": "777",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901811034,
+            "route": "worldmap",
+            "revision": "792",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_left_edge_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901813195,
+            "route": "worldmap",
+            "revision": "801",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901816675,
+            "route": "home",
+            "revision": "815",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge",
+          "tapWin": {
+            "x": 1032,
+            "y": 241
+          },
+          "tapLogical": {
+            "x": 192.85,
+            "y": 161.27
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901818834,
+            "route": "home",
+            "revision": "823",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901822504,
+            "route": "worldmap",
+            "revision": "838",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_right_edge_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901824695,
+            "route": "worldmap",
+            "revision": "847",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901828147,
+            "route": "home",
+            "revision": "861",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band",
+          "tapWin": {
+            "x": 951,
+            "y": 259
+          },
+          "tapLogical": {
+            "x": 105.58,
+            "y": 180.63
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "home",
+          "before": {
+            "atWallMs": 1798901830384,
+            "route": "home",
+            "revision": "869",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901834022,
+            "route": "worldmap",
+            "revision": "884",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_signpost_expanded_lower_band_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901836215,
+            "route": "worldmap",
+            "revision": "893",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901839662,
+            "route": "home",
+            "revision": "907",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_sky_gap_pill_to_signpost",
+          "tapWin": {
+            "x": 951,
+            "y": 217
+          },
+          "tapLogical": {
+            "x": 105.58,
+            "y": 135.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901841863,
+            "route": "home",
+            "revision": "915",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901845519,
+            "route": "home",
+            "revision": "930",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_narrow_seam_below_lv",
+          "tapWin": {
+            "x": 888,
+            "y": 217
+          },
+          "tapLogical": {
+            "x": 37.71,
+            "y": 135.47
+          },
+          "expectedRoute": "home",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901847671,
+            "route": "home",
+            "revision": "939",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901851295,
+            "route": "home",
+            "revision": "953",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "home_adjacent_header_pill",
+          "tapWin": {
+            "x": 942,
+            "y": 193
+          },
+          "tapLogical": {
+            "x": 95.88,
+            "y": 109.67
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901853485,
+            "route": "home",
+            "revision": "962",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901857188,
+            "route": "stats",
+            "revision": "977",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "gearChecks": [
+        {
+          "label": "gear_entry_center",
+          "tapWin": {
+            "x": 1058,
+            "y": 265
+          },
+          "tapLogical": {
+            "x": 220.86,
+            "y": 187.08
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901863285,
+            "route": "gear",
+            "revision": "1001",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "home",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901866962,
+            "route": "worldmap",
+            "revision": "1016",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_center_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901869149,
+            "route": "worldmap",
+            "revision": "1025",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901872611,
+            "route": "gear",
+            "revision": "1038",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge",
+          "tapWin": {
+            "x": 1024,
+            "y": 265
+          },
+          "tapLogical": {
+            "x": 184.23,
+            "y": 187.08
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901875254,
+            "route": "gear",
+            "revision": "1049",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901878931,
+            "route": "worldmap",
+            "revision": "1064",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_left_edge_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901881077,
+            "route": "worldmap",
+            "revision": "1072",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901884558,
+            "route": "gear",
+            "revision": "1086",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge",
+          "tapWin": {
+            "x": 1092,
+            "y": 265
+          },
+          "tapLogical": {
+            "x": 257.49,
+            "y": 187.08
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901886732,
+            "route": "gear",
+            "revision": "1095",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901890389,
+            "route": "worldmap",
+            "revision": "1110",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_right_edge_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901892575,
+            "route": "worldmap",
+            "revision": "1118",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901896063,
+            "route": "gear",
+            "revision": "1132",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band",
+          "tapWin": {
+            "x": 1058,
+            "y": 246
+          },
+          "tapLogical": {
+            "x": 220.86,
+            "y": 166.65
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901898283,
+            "route": "gear",
+            "revision": "1141",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901901971,
+            "route": "worldmap",
+            "revision": "1156",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_top_band_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901904139,
+            "route": "worldmap",
+            "revision": "1164",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901907619,
+            "route": "gear",
+            "revision": "1178",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band",
+          "tapWin": {
+            "x": 1058,
+            "y": 280
+          },
+          "tapLogical": {
+            "x": 220.86,
+            "y": 203.21
+          },
+          "expectedRoute": "worldmap",
+          "expectedOrigin": "gear",
+          "before": {
+            "atWallMs": 1798901909815,
+            "route": "gear",
+            "revision": "1187",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901917820,
+            "route": "worldmap",
+            "revision": "1219",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_entry_expanded_bottom_band_back",
+          "tapWin": {
+            "x": 919,
+            "y": 190
+          },
+          "tapLogical": {
+            "x": 71.1,
+            "y": 106.44
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901920183,
+            "route": "worldmap",
+            "revision": "1229",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901923676,
+            "route": "gear",
+            "revision": "1243",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_outside_left_gap",
+          "tapWin": {
+            "x": 1015,
+            "y": 265
+          },
+          "tapLogical": {
+            "x": 174.53,
+            "y": 187.08
+          },
+          "expectedRoute": "gear",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901925879,
+            "route": "gear",
+            "revision": "1251",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901929509,
+            "route": "gear",
+            "revision": "1266",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        },
+        {
+          "label": "gear_adjacent_subtab_stats",
+          "tapWin": {
+            "x": 1120,
+            "y": 219
+          },
+          "tapLogical": {
+            "x": 287.65,
+            "y": 137.62
+          },
+          "expectedRoute": "stats",
+          "expectedOrigin": null,
+          "before": {
+            "atWallMs": 1798901931702,
+            "route": "gear",
+            "revision": "1275",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "after": {
+            "atWallMs": 1798901935417,
+            "route": "stats",
+            "revision": "1290",
+            "nextSeq": "1",
+            "gold": "300",
+            "level": "1",
+            "invCount": 0,
+            "worldmapOrigin": "gear",
+            "lastCommand": null
+          },
+          "noCommandDispatched": true,
+          "routeOk": true,
+          "originOk": true,
+          "pass": true
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "wx_auth06_390x844_home.png",
+          "bytes": 419958,
+          "sha256": "1a6e7a10af33c5dcbf9ee8b6a3f693404a6de66ff4ac9cadfd6cb8c7d6d4bd10",
+          "w": 362,
+          "h": 785
+        },
+        {
+          "file": "wx_auth06_390x844_gear_before_return.png",
+          "bytes": 140446,
+          "sha256": "b667d8ed1a4f776f41fd73d311ba6ff0628b735523e36e5bd2830e4e20625da3",
+          "w": 362,
+          "h": 785
+        },
+        {
+          "file": "wx_auth06_390x844_gear_after_return.png",
+          "bytes": 140446,
+          "sha256": "b667d8ed1a4f776f41fd73d311ba6ff0628b735523e36e5bd2830e4e20625da3",
+          "w": 362,
+          "h": 785
+        }
+      ],
+      "homeHitboxes": {
+        "BtnLocationSignpost": {
+          "designPx": {
+            "w": 336,
+            "h": 90
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1216.08,
+            "w": 336,
+            "h": 90
+          },
+          "win": {
+            "left": 866.07,
+            "right": 1035.01,
+            "top": 217.99,
+            "bottom": 263.34,
+            "cx": 950.54,
+            "cy": 240.66,
+            "w": 168.93,
+            "h": 45.34
+          }
+        },
+        "LocationSignpostBg": {
+          "designPx": {
+            "w": 336,
+            "h": 74
+          },
+          "worldBox": {
+            "x": 26,
+            "y": 1232.08,
+            "w": 336,
+            "h": 74
+          },
+          "win": {
+            "left": 866.07,
+            "right": 1035.01,
+            "top": 217.99,
+            "bottom": 255.27,
+            "cx": 950.54,
+            "cy": 236.63,
+            "w": 168.93,
+            "h": 37.28
+          }
+        },
+        "HeaderPlayerPill": {
+          "designPx": {
+            "w": 228,
+            "h": 64
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1309.08,
+            "w": 248,
+            "h": 92
+          },
+          "win": {
+            "left": 865.07,
+            "right": 989.76,
+            "top": 170.13,
+            "bottom": 216.48,
+            "cx": 927.41,
+            "cy": 193.31,
+            "w": 124.69,
+            "h": 46.35
+          }
+        },
+        "HeaderLvCircle": {
+          "designPx": {
+            "w": 92,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 24,
+            "y": 1309.08,
+            "w": 92,
+            "h": 92
+          },
+          "win": {
+            "left": 865.07,
+            "right": 911.32,
+            "top": 170.13,
+            "bottom": 216.48,
+            "cx": 888.19,
+            "cy": 193.31,
+            "w": 46.26,
+            "h": 46.35
+          }
+        },
+        "clearSkyGapWinY": {
+          "upperBottom": 216.48,
+          "lowerTop": 217.99,
+          "gapWinPx": 1.51
+        },
+        "narrowSeamBelowLvWinY": {
+          "upperBottom": 216.48,
+          "lowerTop": 217.99,
+          "gapWinPx": 1.51
+        }
+      },
+      "gearHitboxes": {
+        "BtnCycleRegion": {
+          "designPx": {
+            "w": 146,
+            "h": 92
+          },
+          "worldBox": {
+            "x": 335,
+            "y": 1165.85,
+            "w": 146,
+            "h": 92
+          },
+          "win": {
+            "left": 1021.43,
+            "right": 1094.84,
+            "top": 242.29,
+            "bottom": 288.64,
+            "cx": 1058.13,
+            "cy": 265.47,
+            "w": 73.41,
+            "h": 46.35
+          }
+        },
+        "BtnCycleRegion_Bg": {
+          "designPx": {
+            "w": 140,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 338,
+            "y": 1200.85,
+            "w": 140,
+            "h": 44
+          },
+          "win": {
+            "left": 1022.94,
+            "right": 1093.33,
+            "top": 248.84,
+            "bottom": 271.01,
+            "cx": 1058.13,
+            "cy": 259.93,
+            "w": 70.39,
+            "h": 22.17
+          }
+        },
+        "SubTabRightBtn": {
+          "designPx": {
+            "w": 332,
+            "h": 44
+          },
+          "worldBox": {
+            "x": 366,
+            "y": 1281.85,
+            "w": 332,
+            "h": 44
+          },
+          "win": {
+            "left": 1037.02,
+            "right": 1203.94,
+            "top": 208.03,
+            "bottom": 230.2,
+            "cx": 1120.48,
+            "cy": 219.12,
+            "w": 166.92,
+            "h": 22.17
+          }
+        }
+      },
+      "gearReturnPairedCompare": {
+        "beforeFile": "wx_auth06_390x844_gear_before_return.png",
+        "beforeBytes": 140446,
+        "beforeSha256": "b667d8ed1a4f776f41fd73d311ba6ff0628b735523e36e5bd2830e4e20625da3",
+        "afterFile": "wx_auth06_390x844_gear_after_return.png",
+        "afterBytes": 140446,
+        "afterSha256": "b667d8ed1a4f776f41fd73d311ba6ff0628b735523e36e5bd2830e4e20625da3",
+        "byteIdentical": true
+      },
+      "finishedAtUtc": "2027-01-02T14:58:56Z",
+      "summary": {
+        "totalTaps": 23,
+        "passedTaps": 23,
+        "failedTaps": 0
+      },
+      "overall": "PASS"
+    }
+  },
+  "totals": {
+    "totalTaps": 92,
+    "passedTaps": 92,
+    "failedTaps": 0,
+    "gearReturnsByteIdentical": 4
+  },
+  "overall": "PASS",
+  "originalPerPresetSha256": {
+    "04-touch-320x568.json": "704ffe26a92046c065d353df5d8d35ee596a2246d4501a289858843aad696d27",
+    "04-touch-360x640.json": "5382d3b53176d6976db3f07ee510dec8ad25de2a81366519335d3bc7a84fdbd9",
+    "04-touch-430x900.json": "53901ffea155d6e5e68df782cb52ca4dfa94be9b5b94193a3290d400d8915c85",
+    "04-touch-390x844.json": "f8e6690db77e9929eedc34e2c76cef46e4783f19abacf57124b446ea93f58458"
+  },
+  "logicalTouchThresholdCheck": {
+    "requirement": "B5-B-07 primary touch targets >= 88x88 design/logical px (720x1280 shell space)",
+    "BtnLocationSignpostDesignPx": "336x90 (>=88x88 PASS; visual board 336x74 + lower 16px expanded hit band verified on all 4 presets)",
+    "BtnCycleRegionDesignPx": "146x92 (>=88x88 PASS; visual pill 140x44 + upper/lower 24px expanded hit bands verified on all 4 presets)"
+  }
+}

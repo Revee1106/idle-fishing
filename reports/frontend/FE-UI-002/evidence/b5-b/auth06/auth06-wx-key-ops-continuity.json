@@ -1,0 +1,1273 @@
+{
+  "schema": "b5-b-r1-auth06-wx-key-ops-continuity-v1",
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "preset": "iPhone 12/13 (Pro) 390x844 DPR 3",
+  "simBox": [
+    853,
+    91,
+    1215,
+    876
+  ],
+  "session": {
+    "sessionId": "0196af82-66a1-4cc2-b218-38286ed5fed7",
+    "storageDomain": "wxv1dev.0196af82-66a1-4cc2-b218-38286ed5fed7",
+    "entropySource": "math.random.fallback",
+    "runtimeHost": "WECHAT_DEVTOOLS"
+  },
+  "persistenceIdentity": {
+    "generation": "1",
+    "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+  },
+  "originalArtifactsSha256": {
+    "05-wx-key-ops-continuity.json": "e3b5a3b0fe5b5059fcb5f3ae935f45f40cb67ec4c98642751ea9476c62792e40",
+    "05c-opE-opF.json": "85bd5b8046024ec9ba05d8647c186ba65ad19d15df764afe29bd1370fdf1e4a8"
+  },
+  "continuousCommandReceiptIndex": [
+    {
+      "seq": "1",
+      "commandType": "START_FISHING (inferred from BtnStartFishing UI tap & nextSeq 1->2)",
+      "evidenceLevel": "PARTIAL_RECEIPT_EVIDENCE_GAP",
+      "note": "Started natural fishing on 0196af82 from 0/8 Lv.1 300 gold to 8/8 Lv.5 400 gold (+5 bait.consumable); exact expectedRevision/reply.revision superseded before Op A post-snapshot."
+    },
+    {
+      "seq": "2",
+      "commandType": "LOCK_FISH (target 4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8, 160g 金色异色)",
+      "evidenceLevel": "UI_AND_NEXTSEQ_CONFIRMED_RECEIPT_SUPERSEDED",
+      "note": "Before/after PNGs (wh_before_lock.png -> wh_after_lock.png) confirm 已锁定 & \"✓ 鱼获锁定状态已更新\" and fish:8 remained preserved after seq=3 batch sell; intermediate expectedRevision/reply.revision superseded before 05b attached."
+    },
+    {
+      "seq": "3",
+      "expectedRevision": "214",
+      "replyRevision": "216",
+      "commandType": "SELL_FISH",
+      "ok": true,
+      "note": "Batch sold 4 unlocked common fish (:fish:3,4,5,6); +98 gold (400->498); 4 金色异色 fish (:fish:1,2,7,8) preserved including locked :fish:8 (wh_batch_selected.png, wh_batch_sell_modal.png, wh_after_batch_sell.png)."
+    },
+    {
+      "seq": "4",
+      "expectedRevision": "1771",
+      "replyRevision": "1773",
+      "commandType": "BUY",
+      "target": "offer.bait (bait.consumable x1)",
+      "ok": true,
+      "deltaGold": -10,
+      "goldAfter": "488"
+    },
+    {
+      "seq": "5",
+      "expectedRevision": "1918",
+      "replyRevision": "1920",
+      "commandType": "BUY",
+      "target": "offer.line.plus (line.plus)",
+      "ok": true,
+      "deltaGold": -60,
+      "goldAfter": "428"
+    },
+    {
+      "seq": "6",
+      "expectedRevision": "1982",
+      "replyRevision": "1984",
+      "commandType": "BUY",
+      "target": "offer.rod.plus (rod.plus)",
+      "ok": true,
+      "deltaGold": -80,
+      "goldAfter": "348"
+    },
+    {
+      "seq": null,
+      "commandType": "CANCEL_UNLOCK_NO_OP",
+      "ok": true,
+      "note": "Opened unlock confirmation modal and tapped 取消; nextSeq remained 7, lastCommand remained seq=6 BUY, gold remained 348, region.river stayed unlocked=false, before/after PNGs byte-identical (332,942 B)."
+    },
+    {
+      "seq": "7",
+      "expectedRevision": "2108",
+      "replyRevision": "2110",
+      "commandType": "UNLOCK_REGION",
+      "target": "region.river",
+      "ok": true,
+      "deltaGold": -50,
+      "goldAfter": "298",
+      "activeRegionAfter": "region.pond (NO auto-switch confirmed)"
+    },
+    {
+      "seq": "8",
+      "expectedRevision": "2133",
+      "replyRevision": "2135",
+      "commandType": "CHANGE_REGION",
+      "target": "region.river / position.river.bank",
+      "ok": true,
+      "note": "Manual switch confirmed via drawer primary CTA; badge changed 已解锁 -> 当前所在 (wx_auth06_390x844_after_manual_switch_home.png shows WorldMap drawer immediately after switch)."
+    },
+    {
+      "seq": null,
+      "commandType": "INVALID_DRAFT_BLOCK_NO_OP",
+      "ok": true,
+      "note": "Draft rod.plus + line.plus + unowned bait.reusable disabled Apply CTA (\"去调整装备\", wx_auth06_390x844_gear_draft.png); nextSeq stayed 9."
+    },
+    {
+      "seq": "9",
+      "expectedRevision": "2625",
+      "replyRevision": "2627",
+      "commandType": "SELL_FISH",
+      "ok": true,
+      "deltaGold": "+83 (298->381)",
+      "note": "Batch sold unlocked common fish in river to make room for re-fishing (8/8 -> 6/8); locked/gold-variant fish preserved."
+    },
+    {
+      "seq": null,
+      "commandType": "VALID_DRAFT_NO_OP",
+      "ok": true,
+      "note": "Draft rod.plus + line.plus + bait.consumable [待应用] enabled Apply CTA; nextSeq stayed 10, live selection remained rod.basic/line.basic/bait.free (wx_auth06_390x844_gear_draft_valid.png)."
+    },
+    {
+      "seq": "10",
+      "expectedRevision": "2775",
+      "replyRevision": "2777",
+      "commandType": "CHANGE_SELECTION",
+      "target": "region.river / position.river.bank / rod.plus / line.plus / bait.consumable",
+      "ok": true,
+      "note": "Authoritative fishing.selection updated immediately; UI confirmed \"✓ 垂钓配置已更新并生效 (重新抛竿)\" (wx_auth06_390x844_gear_applied_valid.png)."
+    }
+  ],
+  "unlockCancelPairedCompare": {
+    "beforeFile": "wx_auth06_390x844_unlock_before_cancel.png",
+    "beforeBytes": 332942,
+    "beforeSha256": "dbfdd4cbe96c2ef52714ceec1e48d8b7a2f74c87df5bbf4139cf94cf16414ad1",
+    "afterFile": "wx_auth06_390x844_unlock_after_cancel.png",
+    "afterBytes": 332942,
+    "afterSha256": "dbfdd4cbe96c2ef52714ceec1e48d8b7a2f74c87df5bbf4139cf94cf16414ad1",
+    "byteIdentical": true,
+    "nextSeqUnchanged": true,
+    "lastCommandUnchanged": true,
+    "goldUnchanged": true,
+    "riverStillLocked": true
+  },
+  "refishingVerification": {
+    "region": "region.river / position.river.bank",
+    "gear": "rod.plus + line.plus + bait.consumable",
+    "baitConsumableBeforeApply": 6,
+    "baitConsumableAfterRefish": 4,
+    "warehouseAfterApply": "7/8 -> 8/8 (full auto-stop)",
+    "levelProgression": "Lv.6 -> Lv.7",
+    "totalSuccessesObserved": 14,
+    "note": "Tapping BtnFullKeepAction opened Warehouse showing new catches (198g 纪录级, 59g) in wx_auth06_390x844_refish_after_apply.png."
+  },
+  "stepsOpAD": [
+    {
+      "stepId": "07b_post_opA_state",
+      "category": "SNAPSHOT",
+      "route": "home",
+      "lv": "5",
+      "gold": "488",
+      "wh": "4/8",
+      "nextSeq": "5",
+      "rev": "1866",
+      "region": "region.pond",
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "4",
+        "expectedRevision": "1771",
+        "replyRevision": "1773",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "09_shop_buy_1",
+      "category": "OPERATION_SPEND",
+      "route": "shop",
+      "lv": "5",
+      "gold": "428",
+      "wh": "4/8",
+      "nextSeq": "6",
+      "rev": "1931",
+      "region": "region.pond",
+      "target": "offer.line.plus",
+      "deltaGold": -60,
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "5",
+        "expectedRevision": "1918",
+        "replyRevision": "1920",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "09_shop_buy_2",
+      "category": "OPERATION_SPEND",
+      "route": "shop",
+      "lv": "5",
+      "gold": "348",
+      "wh": "4/8",
+      "nextSeq": "7",
+      "rev": "1994",
+      "region": "region.pond",
+      "target": "offer.rod.plus",
+      "deltaGold": -80,
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "6",
+        "expectedRevision": "1982",
+        "replyRevision": "1984",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "10_unlock_before_cancel",
+      "category": "SNAPSHOT",
+      "route": "worldmap",
+      "lv": "5",
+      "gold": "348",
+      "wh": "4/8",
+      "nextSeq": "7",
+      "rev": "2036",
+      "region": "region.pond",
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "6",
+        "expectedRevision": "1982",
+        "replyRevision": "1984",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "11_unlock_modal",
+      "category": "MODAL",
+      "route": "worldmap",
+      "lv": "5",
+      "gold": "348",
+      "wh": "4/8",
+      "nextSeq": "7",
+      "rev": "2058",
+      "region": "region.pond",
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "6",
+        "expectedRevision": "1982",
+        "replyRevision": "1984",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "12_unlock_after_cancel",
+      "category": "CANCEL_NO_OP",
+      "route": "worldmap",
+      "lv": "5",
+      "gold": "348",
+      "wh": "4/8",
+      "nextSeq": "7",
+      "rev": "2081",
+      "region": "region.pond",
+      "lastCommand": {
+        "commandType": "BUY",
+        "seq": "6",
+        "expectedRevision": "1982",
+        "replyRevision": "1984",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "13_unlock_confirmed",
+      "category": "OPERATION_SPEND",
+      "route": "worldmap",
+      "lv": "5",
+      "gold": "298",
+      "wh": "4/8",
+      "nextSeq": "8",
+      "rev": "2120",
+      "region": "region.pond",
+      "deltaGold": -50,
+      "lastCommand": {
+        "commandType": "UNLOCK_REGION",
+        "seq": "7",
+        "expectedRevision": "2108",
+        "replyRevision": "2110",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "14_manual_switch_river",
+      "category": "MANUAL_SWITCH",
+      "route": "worldmap",
+      "lv": "5",
+      "gold": "298",
+      "wh": "5/8",
+      "nextSeq": "9",
+      "rev": "2146",
+      "region": "region.river",
+      "lastCommand": {
+        "commandType": "CHANGE_REGION",
+        "seq": "8",
+        "expectedRevision": "2133",
+        "replyRevision": "2135",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "15_gear_before_swap",
+      "category": "SNAPSHOT",
+      "route": "gear",
+      "lv": "6",
+      "gold": "298",
+      "wh": "6/8",
+      "nextSeq": "9",
+      "rev": "2161",
+      "region": "region.river",
+      "lastCommand": {
+        "commandType": "CHANGE_REGION",
+        "seq": "8",
+        "expectedRevision": "2133",
+        "replyRevision": "2135",
+        "ok": true
+      }
+    },
+    {
+      "stepId": "16_gear_draft_unapplied",
+      "category": "DRAFT",
+      "route": "gear",
+      "lv": "6",
+      "gold": "298",
+      "wh": "8/8",
+      "nextSeq": "9",
+      "rev": "2231",
+      "region": "region.river",
+      "draft": {
+        "regionId": "region.river",
+        "positionId": "position.river.bank",
+        "rodId": "rod.plus",
+        "lineId": "line.plus",
+        "baitId": "bait.reusable"
+      },
+      "note": "unowned bait.reusable disabled Apply CTA"
+    },
+    {
+      "stepId": "17_gear_applied_blocked",
+      "category": "DRAFT_BLOCKED",
+      "route": "gear",
+      "lv": "6",
+      "gold": "298",
+      "wh": "8/8",
+      "nextSeq": "9",
+      "rev": "2254",
+      "region": "region.river",
+      "note": "Tap on disabled Apply CTA did not dispatch command; nextSeq remained 9"
+    },
+    {
+      "stepId": "18_before_refish_pause",
+      "category": "SNAPSHOT",
+      "route": "home",
+      "lv": "6",
+      "gold": "298",
+      "wh": "8/8",
+      "nextSeq": "9",
+      "rev": "2269",
+      "region": "region.river",
+      "note": "8/8 full pause active (BtnFullKeepAction)"
+    }
+  ],
+  "stepsOpEF": [
+    {
+      "stepId": "20_pre_opE_state",
+      "category": "SNAPSHOT",
+      "note": "Live state after Op D manual switch (8/8 full, invalid unowned bait.reusable draft disabled Apply)",
+      "atWallMs": 1798902618021,
+      "route": "home",
+      "revision": "2568",
+      "nextSeq": "9",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "8",
+        "expectedRevision": "2133",
+        "commandType": "CHANGE_REGION",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2135",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "6",
+        "gold": "298",
+        "xpInLevel": "199",
+        "nextXp": "300",
+        "unspent": "25"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        }
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "6"
+        }
+      },
+      "stats": {
+        "successes": "12"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 8,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:10",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:9",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": null
+    },
+    {
+      "stepId": "21_wh_make_room_batch_sell",
+      "category": "OPERATION_INCOME",
+      "note": "Batch sold 2 common fish in river to make room for re-fishing; deltaGold=+83",
+      "atWallMs": 1798902635254,
+      "route": "warehouse",
+      "revision": "2637",
+      "nextSeq": "10",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "9",
+        "expectedRevision": "2625",
+        "commandType": "SELL_FISH",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2627",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "6",
+        "gold": "381",
+        "xpInLevel": "199",
+        "nextXp": "300",
+        "unspent": "25"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        }
+      },
+      "inventory": {
+        "count": 6,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "6"
+        }
+      },
+      "stats": {
+        "successes": "12"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 6,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": {
+        "button": "BtnDialogConfirm",
+        "tapWin": {
+          "x": 1102,
+          "y": 635
+        }
+      }
+    },
+    {
+      "stepId": "22_gear_before_valid_swap",
+      "category": "SNAPSHOT",
+      "note": "Gear before valid swap; live={'regionId': 'region.river', 'positionId': 'position.river.bank', 'rodId': 'rod.basic', 'lineId': 'line.basic', 'baitId': 'bait.free'}",
+      "atWallMs": 1798902638549,
+      "route": "gear",
+      "revision": "2650",
+      "nextSeq": "10",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "9",
+        "expectedRevision": "2625",
+        "commandType": "SELL_FISH",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2627",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "6",
+        "gold": "381",
+        "xpInLevel": "199",
+        "nextXp": "300",
+        "unspent": "25"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        }
+      },
+      "inventory": {
+        "count": 6,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "6"
+        }
+      },
+      "stats": {
+        "successes": "12"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 6,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": null
+    },
+    {
+      "stepId": "23_gear_valid_draft",
+      "category": "DRAFT",
+      "note": "Valid owned draft ready; hasUnappliedDraft=True; nextSeq unchanged=True",
+      "atWallMs": 1798902666384,
+      "route": "gear",
+      "revision": "2762",
+      "nextSeq": "10",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "9",
+        "expectedRevision": "2625",
+        "commandType": "SELL_FISH",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2627",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "6",
+        "gold": "381",
+        "xpInLevel": "199",
+        "nextXp": "300",
+        "unspent": "25"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        }
+      },
+      "inventory": {
+        "count": 6,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "6"
+        }
+      },
+      "stats": {
+        "successes": "12"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 6,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": true
+      },
+      "tap": null
+    },
+    {
+      "stepId": "24_gear_applied_valid",
+      "category": "OPERATION_EQUIP",
+      "note": "Authoritative gear applied; live={'regionId': 'region.river', 'positionId': 'position.river.bank', 'rodId': 'rod.plus', 'lineId': 'line.plus', 'baitId': 'bait.consumable'}; hasUnappliedDraft=False",
+      "atWallMs": 1798902672224,
+      "route": "gear",
+      "revision": "2788",
+      "nextSeq": "11",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "10",
+        "expectedRevision": "2775",
+        "commandType": "CHANGE_SELECTION",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2777",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "6",
+        "gold": "381",
+        "xpInLevel": "245",
+        "nextXp": "300",
+        "unspent": "25"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "WAITING",
+        "pauseReason": null,
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        }
+      },
+      "inventory": {
+        "count": 7,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "4"
+        }
+      },
+      "stats": {
+        "successes": "13"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 7,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:13",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": {
+        "button": "BtnApplySelection",
+        "tapWin": {
+          "x": 973,
+          "y": 603
+        }
+      }
+    },
+    {
+      "stepId": "25_before_refish",
+      "category": "SNAPSHOT",
+      "note": "Home before re-fishing; successes=14; bait=4; sel={'regionId': 'region.river', 'positionId': 'position.river.bank', 'rodId': 'rod.plus', 'lineId': 'line.plus', 'baitId': 'bait.consumable'}",
+      "atWallMs": 1798902675864,
+      "route": "home",
+      "revision": "2804",
+      "nextSeq": "11",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "10",
+        "expectedRevision": "2775",
+        "commandType": "CHANGE_SELECTION",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2777",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "7",
+        "gold": "381",
+        "xpInLevel": "29",
+        "nextXp": "350",
+        "unspent": "30"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        }
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "4"
+        }
+      },
+      "stats": {
+        "successes": "14"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 8,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:14",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:13",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": {
+        "navIndex": 0,
+        "tapWin": {
+          "x": 889,
+          "y": 840
+        }
+      }
+    },
+    {
+      "stepId": "26_after_refish",
+      "category": "NATURAL_INCOME",
+      "note": "Re-fished in region.river; successes 14->14; bait 4->4",
+      "atWallMs": 1798902683039,
+      "route": "warehouse",
+      "revision": "2832",
+      "nextSeq": "11",
+      "persistenceIdentity": {
+        "generation": "1",
+        "epoch": "4ac07f04-3732-4512-aba0-6d29c77944ce"
+      },
+      "lastCommand": {
+        "seq": "10",
+        "expectedRevision": "2775",
+        "commandType": "CHANGE_SELECTION",
+        "ok": true,
+        "errorCode": null,
+        "errorDetail": null,
+        "reply": {
+          "revision": "2777",
+          "duplicate": null,
+          "noticesCount": 0
+        }
+      },
+      "player": {
+        "level": "7",
+        "gold": "381",
+        "xpInLevel": "29",
+        "nextXp": "350",
+        "unspent": "30"
+      },
+      "fishing": {
+        "enabled": true,
+        "phase": "PAUSED",
+        "pauseReason": "WAREHOUSE_FULL",
+        "selection": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        }
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8,
+        "rods": [
+          "rod.basic",
+          "rod.plus"
+        ],
+        "lines": [
+          "line.basic",
+          "line.plus"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "4"
+        }
+      },
+      "stats": {
+        "successes": "14"
+      },
+      "regions": [
+        {
+          "id": "region.pond",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "0"
+        },
+        {
+          "id": "region.river",
+          "unlocked": true,
+          "eligible": false,
+          "unlockGold": "50"
+        }
+      ],
+      "fishTotal": 8,
+      "fishIds": [
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:14",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:13",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:12",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:11",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:8",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:7",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:2",
+        "4ac07f04-3732-4512-aba0-6d29c77944ce:fish:1"
+      ],
+      "gearPanel": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "live": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.plus",
+          "lineId": "line.plus",
+          "baitId": "bait.consumable"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7,
+        "hasUnappliedDraft": false
+      },
+      "tap": null
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "wx_auth06_390x844_wh_before_lock.png",
+      "bytes": 112733,
+      "width": 362,
+      "height": 785,
+      "sha256": "02e4abb7a08039d0b4a684bbec9d18f4c8ae223b27ab52c13d431ae8153a8ac0"
+    },
+    {
+      "file": "wx_auth06_390x844_wh_after_lock.png",
+      "bytes": 114948,
+      "width": 362,
+      "height": 785,
+      "sha256": "842da765a06fb5c35d4230d708a9fa13c226152981a14384ae8798451e33a033"
+    },
+    {
+      "file": "wx_auth06_390x844_wh_batch_selected.png",
+      "bytes": 116325,
+      "width": 362,
+      "height": 785,
+      "sha256": "d81413a94ddbe9525cb2702e9a4e4d2d13358d13222b804730c0073329815c9c"
+    },
+    {
+      "file": "wx_auth06_390x844_wh_batch_sell_modal.png",
+      "bytes": 103216,
+      "width": 362,
+      "height": 785,
+      "sha256": "d3b96464d69fa83ddd81bc6e326be417f5100e66797a5207736347b350c1ac0d"
+    },
+    {
+      "file": "wx_auth06_390x844_wh_after_batch_sell.png",
+      "bytes": 116913,
+      "width": 362,
+      "height": 785,
+      "sha256": "b74d9d03cf5f64474983eb7e242f13042a793c7c64c9fa954e321d634b29e38b"
+    },
+    {
+      "file": "wx_auth06_390x844_shop_after_buys.png",
+      "bytes": 130854,
+      "width": 362,
+      "height": 785,
+      "sha256": "1ed165c14fefcaf38ba2bf77eedbc9c5891edcb6c2e39a357baa07c1da78e465"
+    },
+    {
+      "file": "wx_auth06_390x844_unlock_before_cancel.png",
+      "bytes": 332942,
+      "width": 362,
+      "height": 785,
+      "sha256": "dbfdd4cbe96c2ef52714ceec1e48d8b7a2f74c87df5bbf4139cf94cf16414ad1"
+    },
+    {
+      "file": "wx_auth06_390x844_unlock_modal.png",
+      "bytes": 171782,
+      "width": 362,
+      "height": 785,
+      "sha256": "75b29ab2dd297f0280964c8968d403a3a36a9c97ebab97cfcaae5937f85a5e1d"
+    },
+    {
+      "file": "wx_auth06_390x844_unlock_after_cancel.png",
+      "bytes": 332942,
+      "width": 362,
+      "height": 785,
+      "sha256": "dbfdd4cbe96c2ef52714ceec1e48d8b7a2f74c87df5bbf4139cf94cf16414ad1"
+    },
+    {
+      "file": "wx_auth06_390x844_after_unlock_no_autoswitch.png",
+      "bytes": 330009,
+      "width": 362,
+      "height": 785,
+      "sha256": "cbef1d42844776859d84e17233af4dd8c6883140502227f52ec7ac2c068e2e77"
+    },
+    {
+      "file": "wx_auth06_390x844_after_manual_switch_home.png",
+      "bytes": 330277,
+      "width": 362,
+      "height": 785,
+      "sha256": "b145275dc3ebf38d0934cbd9fb3ead5397ebb94f170a979cad5dfc3373396337"
+    },
+    {
+      "file": "wx_auth06_390x844_gear_draft.png",
+      "bytes": 140424,
+      "width": 362,
+      "height": 785,
+      "sha256": "c358eec84b3ffd8a20f9218375fc191db6a63d1f13e07214f5267568f0d8aaa9"
+    },
+    {
+      "file": "wx_auth06_390x844_gear_draft_valid.png",
+      "bytes": 141064,
+      "width": 362,
+      "height": 785,
+      "sha256": "43eae09ddb407daa108ae5c81e8263fc5caffc6f21bb41d5a5a6889707139557"
+    },
+    {
+      "file": "wx_auth06_390x844_gear_applied_valid.png",
+      "bytes": 141897,
+      "width": 362,
+      "height": 785,
+      "sha256": "1b5f56a1ace1a061b09b112562fdfc00cb2a40239555274cbaed10581df8bc29"
+    },
+    {
+      "file": "wx_auth06_390x844_refish_after_apply.png",
+      "bytes": 113322,
+      "width": 362,
+      "height": 785,
+      "sha256": "a28cd661f27069e10c946b738c5c23b6799ca1a843b249d9ebf62b96b23c8e4f"
+    }
+  ],
+  "remainingHistoricalNote": "AUTH-05 prior-session pre-cancel PNG bytes were not captured at the time (unrecoverable historical gap); AUTH-06 supersedes this with paired byte-identical before/after SHA-256 on G_ops."
+}

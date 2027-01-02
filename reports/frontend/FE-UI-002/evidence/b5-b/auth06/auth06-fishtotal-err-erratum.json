@@ -1,0 +1,73 @@
+{
+  "schema": "b5-b-r1-auth06-fishtotal-err-erratum-v1",
+  "candidateSha": "4b01e3f91435a33a5d145a1eedfabae4c8b713c3",
+  "sourceCodeModified": false,
+  "originalRuntimeProofSha256": "b414a026d5ae4c50e0ea0bc5e699cd48a615cf7856c5285f5f0b3a97f4567a3c",
+  "erratumNote": "Corrects AUTH-05 report attribution of fishTotal=err (\"startup log formatting timing\"), which lacked evidence.",
+  "staticEvidence": {
+    "maxPageSizeSource": "apps/game-client/assets/scripts/testing/DevConfigFixture.ts:286 -> inventory.maxPageSize = 50",
+    "validatorSource": "packages/game-application/src/pagination.ts:187 -> if (limit > maxPageSize) return fail(\"INVALID_ARGUMENT\", \"limit exceeds maxPageSize\")",
+    "controllerPassThrough": "apps/game-client/assets/scripts/app/FormalAppController.ts:2069 -> queryFish(req) returns this.app.read.fish(req)",
+    "devEntryOverLimitCalls": [
+      "apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts:147 (snapshotJournalEntry -> fishCount: null)",
+      "apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts:277 (bootstrap console log -> fishTotal=err)",
+      "apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts:338 (getDiagnostics -> fishList: null, fishArchives: [])"
+    ],
+    "playerUiCallsWithinLimit": [
+      "apps/game-client/assets/scripts/ui/panels/FishingMainPanel.ts:161 (limit: 1)",
+      "apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:824 (limit: 20)",
+      "apps/game-client/assets/scripts/ui/panels/WarehouseBatchSellHelper.ts:134 (pageLimit <= maxPageSize)",
+      "apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts:797,810 (limit: 20)"
+    ]
+  },
+  "runtimeObservationInWeChatDevTools": {
+    "ok": true,
+    "atWallMs": 1798900492159,
+    "session": {
+      "sessionId": "97b977a5-b0a8-4afe-b94a-82d4a5bc26a5",
+      "storageDomain": "wxv1dev.97b977a5-b0a8-4afe-b94a-82d4a5bc26a5",
+      "entropySource": "math.random.fallback",
+      "runtimeHost": "WECHAT_DEVTOOLS"
+    },
+    "queryLimit200": {
+      "ok": false,
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "retryable": false,
+        "detail": "limit exceeds maxPageSize"
+      }
+    },
+    "queryLimit51": {
+      "ok": false,
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "retryable": false,
+        "detail": "limit exceeds maxPageSize"
+      }
+    },
+    "queryLimit50Meta": {
+      "ok": true,
+      "total": 0,
+      "itemCount": 0
+    },
+    "diagnosticsFishListIsNull": true,
+    "diagnosticsFishArchivesLen": 0,
+    "journalSampleCount": 400,
+    "journalFishCountValues": [
+      null
+    ],
+    "journalLatestWarehouseCount": 0
+  },
+  "impactBoundary": "Strictly confined to explicit dev-entry diagnostic logging/journal fishCount/getDiagnostics().fishList. Does NOT affect player UI fish warehouse queries, locking, batch sell, aquarium, or collection discovery.",
+  "debugLogCoverageErratum": {
+    "file": "debug.log (IDE Chromium runtime log)",
+    "firstTimestampToken": "0102/193310.245",
+    "lastTimestampToken": "0102/213052.951",
+    "timezoneOffset": "+08:00 (21:30:52.951 = 13:30:52.951Z)",
+    "t3StartUtc": "2027-01-02T13:34:27.624Z",
+    "lineCount": 27727,
+    "warningTemplateCount": 1,
+    "miniGameJsConsoleLinesInDebugLog": 0,
+    "correction": "Last debug.log record precedes T3 start; scanning 27,727 identical Chromium asar WARNING lines does NOT prove the entire simulator acceptance window had zero JS console errors."
+  }
+}
